@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUVETTE BLFC · index.html · version V8 du 09/11/2026
+<!-- BUVETTE BLFC · index.html · version V9.00 du 20/11/2026
      1) GitHub : fichier « index.html » du dépôt buvette-blfc (l'appli installable).
      2) Apps Script : même contenu dans le fichier « Index » (accès de secours via /exec?cle=CODE).
      Contexte et fiche de référence : CLAUDE.md (zip buvette-blfc-complet) -->
@@ -155,7 +155,21 @@ tr.click{cursor:pointer}
 #sheet.open{display:block}
 #sheet .bg{position:absolute;inset:0;background:rgba(0,20,70,.45)}
 #sheet .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
-#sheet h3{margin:0 0 12px;font:800 1.4rem var(--cond)}
+#sheet h3,#npov h3{margin:0 0 12px;font:800 1.4rem var(--cond)}
+#npov{position:fixed;inset:0;z-index:36;display:none}#npov.open{display:block}
+#npov .bg{position:absolute;inset:0;background:rgba(0,20,70,.5)}
+#npov .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+.gift{display:block;width:100%;border:2px dashed #E6B8BA;border-radius:14px;padding:14px;text-align:center;background:#FFF6F6;color:var(--red);font-weight:700;margin-top:10px}
+.gift small{display:block;font-weight:500;color:var(--muted);margin-top:3px}
+.occ{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.occ button{border:1.5px solid var(--rule);background:#fff;border-radius:99px;padding:8px 12px;font-weight:600;font-size:.88rem}
+.occ button.on{background:var(--red);border-color:var(--red);color:#fff}
+.ico{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}.ico button{border:1.5px solid var(--rule);background:#fff;border-radius:10px;width:42px;height:40px;font-size:1.2rem}.ico button.on{border-color:var(--blue);background:#EEF2FC}
+.info{background:#EEF4FF;border:1px solid #CBD7F2;border-radius:12px;padding:10px 12px;font-size:.88rem;color:var(--blue-d);margin:10px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:99px;background:#FFE9EA;color:var(--red);margin-left:6px;vertical-align:middle}
+.newp{display:block;width:100%;margin:10px 0 4px;padding:11px;border:1.5px dashed #A9B7DA;border-radius:12px;background:#F6F8FD;color:var(--blue-d);font-weight:700}
+.newbadge{font-size:.7rem;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:99px;padding:2px 7px;margin-left:6px}
+.from{font-size:.8rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:6px 8px;margin:0 0 10px;font-family:Consolas,monospace;word-break:break-word}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
 .quick button{border:1.5px solid var(--rule);background:#fff;border-radius:11px;padding:14px 0;font:800 1.3rem var(--cond);color:var(--blue)}
 .quick button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -203,12 +217,13 @@ textarea.json{width:100%;min-height:110px;font:12px/1.3 Consolas,monospace;borde
 <button id="status" data-a="retry">Chargement…</button>
 <div id="app"><div class="empty" style="padding-top:40vh">Chargement…</div></div>
 <div id="sheet"><div class="bg" data-a="closeSheet"></div><div class="panel" id="panel"></div></div>
+<div id="npov" role="dialog" aria-modal="true" aria-label="Nouveau produit"><div class="bg" data-a="npClose"></div><div class="panel" id="nppanel"></div></div>
 <div id="toast"></div>
 <div id="scanov" role="dialog" aria-modal="true" aria-label="Lecture du ticket"><div class="box" id="scanbox" aria-live="polite"></div></div>
 
 <script>
 /* ================= Utilitaires ================= */
-const APP_VERSION = 'V8 du 09/11/2026';
+const APP_VERSION = 'V9.00 du 20/11/2026';
 const LOGO = 'data:image/webp;base64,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';
 const GAS = typeof google !== 'undefined' && google.script && google.script.run;
 const CFG_KEY = 'buvette-blfc-api';
@@ -329,13 +344,20 @@ function entrees(t0, t1) {
 function stockOf(pid) { const li = lastInv(); return (li.counts[pid] || 0) + (entrees(li.dt, '9999')[pid] || 0); }
 // consommation mesurée entre chaque inventaire
 function periodes() {
-  const l = invs(), out = [];
+  // Le surplus offert (achats « offert ») forme un stock gratuit, consommé EN PREMIER et compté 0 €.
+  // Une consommation négative (plus de produits que prévu) n'a pas de valeur (pas de « coût » négatif).
+  const l = invs(), out = [], pool = {};
   for (let i = 1; i < l.length; i++) {
-    const a = l[i - 1], b = l[i], e = entrees(a.dt, b.dt), conso = {};
+    const a = l[i - 1], b = l[i], e = entrees(a.dt, b.dt), conso = {}, offert = {}, valp = {};
+    S.achats.forEach(x => { if (x.offert && x.dt > a.dt && x.dt <= b.dt) x.lignes.forEach(li => { pool[li.pid] = (pool[li.pid] || 0) + li.qty; }); });
     let valeur = 0;
-    S.products.forEach(p => { const q = (a.counts[p.id] || 0) + (e[p.id] || 0) - (b.counts[p.id] || 0); if (q) { conso[p.id] = q; valeur += q * (p.prix || 0); } });
+    S.products.forEach(p => {
+      const q = (a.counts[p.id] || 0) + (e[p.id] || 0) - (b.counts[p.id] || 0); if (!q) return;
+      conso[p.id] = q;
+      if (q > 0) { const f = Math.min(q, pool[p.id] || 0); if (f) { offert[p.id] = f; pool[p.id] -= f; } valp[p.id] = (q - f) * (p.prix || 0); valeur += valp[p.id]; }
+    });
     const aps = S.aperos.filter(x => x.dt > a.dt && x.dt <= b.dt);
-    out.push({ from: a, to: b, conso, valeur, nbAperos: aps.length, presences: aps.reduce((s, x) => s + x.participants.length, 0) });
+    out.push({ from: a, to: b, conso, offert, valp, valeur, nbAperos: aps.length, presences: aps.reduce((s, x) => s + x.participants.length, 0) });
   }
   return out;
 }
@@ -344,8 +366,9 @@ function stats() {
   const valeur = per.reduce((s, p) => s + p.valeur, 0);
   const nbMes = per.reduce((s, p) => s + p.nbAperos, 0);
   const presMes = per.reduce((s, p) => s + p.presences, 0);
-  const conso = {}; per.forEach(p => Object.entries(p.conso).forEach(([k, q]) => conso[k] = (conso[k] || 0) + q));
-  return { valeur, nbMes, presMes, conso, nb: S.aperos.length, parApero: nbMes ? valeur / nbMes : 0, parGars: presMes ? valeur / presMes : 0 };
+  const conso = {}, offert = {}, valp = {};
+  per.forEach(p => { Object.entries(p.conso).forEach(([k, q]) => conso[k] = (conso[k] || 0) + q); Object.entries(p.offert).forEach(([k, q]) => offert[k] = (offert[k] || 0) + q); Object.entries(p.valp).forEach(([k, v]) => valp[k] = (valp[k] || 0) + v); });
+  return { valeur, nbMes, presMes, conso, offert, valp, nb: S.aperos.length, parApero: nbMes ? valeur / nbMes : 0, parGars: presMes ? valeur / presMes : 0 };
 }
 function money() {
   const verse = S.versements.filter(v => !v.nature && !v.courses).reduce((s, v) => s + v.montant, 0); // argent mis dans la caisse
@@ -370,7 +393,7 @@ function snapshotSeason() {
   return { id: uid(), season: S.season, date: sessionDate(), source: 'auto', nbAperos: S.aperos.length, parApero: r2(st.parApero), parGars: r2(st.parGars),
     valeur: r2(st.valeur), caisseFin: r2(m.caisse), donneTotal: r2(m.verse + m.nature), courses: r2(m.courses),
     players: bilan().filter(x => x.nb || x.donne).map(x => ({ name: x.p.name, nb: x.nb, donne: r2(x.donne) })),
-    conso: S.products.filter(p => st.conso[p.id]).map(p => ({ name: p.name, qty: st.conso[p.id], valeur: r2(st.conso[p.id] * (p.prix || 0)) })) };
+    conso: S.products.filter(p => st.conso[p.id] > 0).map(p => ({ name: p.name, qty: st.conso[p.id], offert: st.offert[p.id] || 0, valeur: r2(st.valp[p.id] || 0) })) };
 }
 function parsePaste(txt) {
   const out = [];
@@ -397,6 +420,32 @@ function payeurOptions(sel) {
   const pl = S.players.filter(p => p.actif || p.id === sel).sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
   return `<option value="caisse" ${sel === 'caisse' ? 'selected' : ''}>La caisse de la buvette</option><option value="perso" ${sel === 'perso' ? 'selected' : ''}>Moi, de ma poche (hors caisse)</option>
     <optgroup label="Un joueur (compté comme un don)">${pl.map(p => `<option value="${p.id}" ${sel === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`;
+}
+const OCCASIONS = [['🎂', 'Anniversaire'], ['🍽️', 'Repas d’équipe'], ['⚽', 'Match amical'], ['🎁', 'Autre']];
+const occLabel = a => (a.occasion || 'Surplus offert') + (a.precision ? ' – ' + a.precision : '');
+const parLabel = v => v === 'invites' ? 'Invités / adversaires' : v === 'plusieurs' ? 'Plusieurs personnes' : (player(v) || {}).name || '';
+const pnm = p => esc(p.name) + ((U.newIds || []).includes(p.id) ? '<span class="newbadge">nouveau</span>' : '');
+const npBtn = ctx => `<button class="newp" data-a="npOpen" data-ctx="${ctx}">➕ Nouveau produit</button>`;
+const ICON_CHOICES = { Boissons: ['🥤', '🍺', '🧃', '🍷', '🥃', '🍾', '💧', '☕'], 'Apéro': ['🥨', '🥜', '🫒', '🧀', '🍬', '🍪'], Repas: ['🍕', '🥖', '🧀', '🥓', '🍔', '🌭'], Autres: ['🧼', '🧻', '🍽️', '🧽', '🗑️', '🕯️'] };
+function newSurplus() { return { id: null, date: sessionDate(), occ: 'Anniversaire', precision: '', par: '', qty: {} }; }
+function renderNp() {
+  const np = U.np, box = document.getElementById('npov');
+  box.classList.toggle('open', !!np);
+  if (!np) return;
+  const ics = ICON_CHOICES[np.type] || ICON_CHOICES.Boissons, ic = np.icon || ics[0];
+  document.getElementById('nppanel').innerHTML = `<h3>➕ Nouveau produit</h3>
+    ${np.from ? `<div class="from">lu sur le ticket : ${esc(np.from)}</div>` : ''}
+    <label class="f">Nom<input data-f="np.name" value="${esc(np.name)}" placeholder="San Pellegrino" autocomplete="off"></label>
+    <div class="muted" style="font-weight:600;font-size:.86rem">Catégorie</div>
+    <div class="occ">${TYPES.map(t => `<button class="${np.type === t ? 'on' : ''}" data-a="npType" data-v="${t}">${t}</button>`).join('')}</div>
+    <div class="two"><label class="f">Prix moyen (€)<input inputmode="decimal" data-f="np.prix" value="${esc(np.prix)}" placeholder="0,00"></label>
+      <label class="f">Alerte si stock ≤<input inputmode="numeric" data-f="np.seuil" value="${esc(np.seuil)}"></label></div>
+    <label class="f">Valeur si ramené par un joueur (€)<input inputmode="decimal" data-f="np.apport" value="${esc(np.apport)}" placeholder="= prix moyen"></label>
+    <div class="muted" style="font-weight:600;font-size:.86rem">Icône</div>
+    <div class="ico">${ics.map(x => `<button class="${x === ic ? 'on' : ''}" data-a="npIcon" data-v="${x}">${x}</button>`).join('')}</div>
+    ${np.alias ? `<div class="info">🔎 « ${esc(np.alias)} » sera retenu comme mot du ticket : les prochains tickets le reconnaîtront tout seuls.</div>` : ''}
+    <button class="btn red wide" data-a="npSave">Créer et ajouter</button>
+    <button class="btn ghost wide" style="margin-top:8px" data-a="npClose">Annuler</button>`;
 }
 function syncCoursesDon(a) { // le ticket payé par un joueur devient un don « courses » (pas d'argent en caisse, le stock vient des courses)
   S.versements = S.versements.filter(v => !(v.courses && v.achatId === a.id));
@@ -462,7 +511,7 @@ async function load() {
 function report() {
   const R = {}, st = stats();
   R['Stock'] = [['Type', 'Produit', 'Stock', 'Seuil alerte', 'Prix moyen', 'Consommé saison']].concat(S.products.map(p => [p.type, p.name, stockOf(p.id), p.seuil || 0, p.prix || 0, st.conso[p.id] || 0]));
-  R['Courses'] = [['Date', 'Produits', 'Total', 'Payé par', 'Commentaire']].concat([...S.achats].sort(byDt).map(a => [fd(a.dt), a.lignes.map(l => l.qty + ' ' + (prod(l.pid) || {}).name).join(', '), a.total, payeurName(a) || (a.caisse ? 'caisse' : 'hors caisse'), a.comment || '']));
+  R['Courses'] = [['Date', 'Produits', 'Total', 'Payé par', 'Commentaire']].concat([...S.achats].sort(byDt).map(a => [fd(a.dt), a.lignes.map(l => l.qty + ' ' + (prod(l.pid) || {}).name).join(', '), a.total, a.offert ? 'offert (' + occLabel(a) + ')' : payeurName(a) || (a.caisse ? 'caisse' : 'hors caisse'), a.comment || '']));
   R['Apéros'] = [['Date', 'Nb présents', 'Présents']].concat([...S.aperos].sort(byDt).map(a => [fd(a.dt), a.participants.length, a.participants.map(id => (player(id) || {}).name).join(', ')]));
   R['Versements'] = [['Date', 'Joueur', 'Montant', 'Type', 'Produit apporté', 'Qté']].concat([...S.versements].sort(byDt).map(v => [fd(v.dt), (player(v.playerId) || {}).name, v.montant, v.courses ? 'courses' : v.nature ? 'apport' : 'argent', v.nature ? (prod(v.pid) || {}).name : '', v.nature ? v.qty : '']));
   R['Inventaires'] = [['Date'].concat(S.products.map(p => p.name))].concat(invs().map(i => [fd(i.dt)].concat(S.products.map(p => i.counts[p.id] || 0))));
@@ -543,11 +592,12 @@ V.apero = () => {
 V.courses = () => {
   const d = U.draft;
   const hist = [...S.achats].sort(byDt).reverse();
-  const rows = l => l.map(p => { const q = d.qty[p.id] || 0; return `<div class="line"><div class="grow"><div class="name">${esc(p.name)}</div><div class="muted">stock ${stockOf(p.id)}</div></div>${stepper('draft.qty.' + p.id, q)}</div>`; }).join('');
+  const rows = l => l.map(p => { const q = d.qty[p.id] || 0; return `<div class="line"><div class="grow"><div class="name">${pnm(p)}</div><div class="muted">stock ${stockOf(p.id)}</div></div>${stepper('draft.qty.' + p.id, q)}</div>`; }).join('');
   const groups = byType();
   const nbArt = Object.values(d.qty).reduce((s, q) => s + (q || 0), 0);
   return topbar('Courses', 'Ce que tu as acheté pour la buvette') + `
   <label class="drop">📷 Scanner un ticket de caisse<small>Photo du ticket entier, à plat, de près et bien éclairé — ou le PDF</small><input type="file" accept="image/*,application/pdf" data-a="scanFile"></label>
+  <button class="gift" data-a="openSurplus">🎁 Noter un surplus offert<small>Ce qui reste d’un anniversaire, d’un repas, d’un match… sans rien payer</small></button>
   <button class="jump" data-a="jump" data-id="histCourses">📜 Historique des courses (${S.achats.length}) ↓</button>
   ${U.scan ? `<p class="muted" id="scanmsg" style="text-align:center">${esc(U.scan)}</p>` : ''}
   ${U.scanText ? `<details class="card" ${U.draft && U.draft.fromTicket && !Object.keys(U.draft.qty).length ? 'open' : ''}><summary>Texte lu sur le ticket</summary><textarea class="ocrtext" readonly>${esc(U.scanText)}</textarea><button class="btn small ghost" style="margin-top:8px" data-a="copyScan">Copier le texte</button></details>` : ''}
@@ -558,10 +608,11 @@ V.courses = () => {
       <label class="f">Total payé (€)<input inputmode="decimal" data-f="draft.total" value="${esc(d.total)}" placeholder="0,00"></label>
     </div>
     ${d.ticketTotal && Math.abs(d.ticketTotal - num(d.total)) >= 0.01 ? `<p class="muted" style="margin:-4px 0 8px">Total du ticket : ${eur(d.ticketTotal)}. Le total ci-dessus ne compte que les lignes gardées pour la buvette.</p>` : ''}
-    ${d.unknown.length ? `<div class="unk"><b>Lignes non reconnues</b><div class="muted">Associe-les à un produit ou laisse « Ignorer » (courses perso). L’appli retiendra l’association.</div>
-      ${d.unknown.map((u, i) => `<div class="line"><div class="grow"><div class="name" style="font-size:.9rem">${esc(u.text)}</div><div class="muted">${u.qty > 1 ? u.qty + ' × ' : ''}${eur(u.price)}</div></div><select data-unk="${i}"><option value="">Ignorer</option>${S.products.filter(p => p.actif).map(p => `<option value="${p.id}" ${u.pid === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>`).join('')}</div>` : ''}
+    ${d.unknown.length ? `<div class="unk"><b>Lignes non reconnues</b><div class="muted">Associe-les à un produit, crée-le, ou laisse « Ignorer » (courses perso). L’appli retiendra l’association.</div>
+      ${d.unknown.map((u, i) => `<div class="line"><div class="grow"><div class="name" style="font-size:.9rem">${esc(u.text)}</div><div class="muted">${u.qty > 1 ? u.qty + ' × ' : ''}${eur(u.price)}</div></div><select data-unk="${i}"><option value="">Ignorer</option><option value="__new__">➕ Créer ce produit</option>${S.products.filter(p => p.actif).map(p => `<option value="${p.id}" ${u.pid === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>`).join('')}</div>` : ''}
     ${groups.filter(([t]) => t !== 'Autres').map(([t, l]) => `<div class="group">${t}</div>` + rows(l)).join('')}
     ${groups.filter(([t]) => t === 'Autres').map(([, l]) => `<details ${l.some(p => d.qty[p.id]) ? 'open' : ''}><summary>Autres (ménage, vaisselle…)</summary>${rows(l)}</details>`).join('')}
+    ${npBtn('draft')}
     <label class="f" style="margin-top:10px">Commentaire<input data-f="draft.comment" value="${esc(d.comment)}" placeholder="Super U, promo…"></label>
     <label class="f">Payé par<select data-f="draft.payeur">${payeurOptions(d.payeur || 'caisse')}</select></label>
     ${player(d.payeur) ? `<p class="muted" style="margin:-4px 0 10px">Le total payé sera compté comme un don de <b>${esc(player(d.payeur).name)}</b>, et les produits entrent dans le stock.</p>` : ''}
@@ -569,7 +620,7 @@ V.courses = () => {
     <div class="btns"><button class="btn red wide" data-a="saveCourses">Enregistrer les courses</button>${d.fromTicket || nbArt ? '<button class="btn ghost wide" data-a="resetDraft">Tout effacer</button>' : ''}</div>
   </div>
   <h2 id="histCourses">Courses de la saison</h2>
-  <div class="card">${hist.length ? hist.map(a => `<div class="line"><div class="grow"><div class="name">${fd(a.dt)}${a.comment ? ' <span class="muted">' + esc(a.comment) + '</span>' : ''}</div><div class="muted">${a.lignes.map(l => l.qty + ' ' + esc((prod(l.pid) || {}).name)).join(', ')}${a.caisse ? '' : ' (' + (payeurName(a) ? 'offert par ' + esc(payeurName(a)) : 'avancé hors caisse') + ')'}</div></div><span class="num">${eur(a.total)}</span><button class="btn small ghost" data-a="viewAchat" data-id="${a.id}">Voir</button></div>`).join('') : '<div class="empty">Aucune course enregistrée.</div>'}</div>`;
+  <div class="card">${hist.length ? hist.map(a => a.offert ? `<div class="line"><div class="grow"><div class="name">${fd(a.dt)} <span class="tag">🎁 offert</span></div><div class="muted">${esc(occLabel(a))} · ${a.lignes.map(l => l.qty + ' ' + esc((prod(l.pid) || {}).name)).join(', ')}</div></div><span class="num muted">0 €</span><button class="btn small ghost" data-a="viewAchat" data-id="${a.id}">Voir</button></div>` : `<div class="line"><div class="grow"><div class="name">${fd(a.dt)}${a.comment ? ' <span class="muted">' + esc(a.comment) + '</span>' : ''}</div><div class="muted">${a.lignes.map(l => l.qty + ' ' + esc((prod(l.pid) || {}).name)).join(', ')}${a.caisse ? '' : ' (' + (payeurName(a) ? 'offert par ' + esc(payeurName(a)) : 'avancé hors caisse') + ')'}</div></div><span class="num">${eur(a.total)}</span><button class="btn small ghost" data-a="viewAchat" data-id="${a.id}">Voir</button></div>`).join('') : '<div class="empty">Aucune course enregistrée.</div>'}</div>`;
 };
 
 V.inventaire = () => {
@@ -582,6 +633,7 @@ V.inventaire = () => {
   <p class="muted" style="margin:0 2px 12px">Compte ce qui reste réellement. La différence avec le stock attendu donne ce qui a été consommé depuis le dernier inventaire (${aps} apéro${aps > 1 ? 's' : ''}).</p>
   <div class="card">
   ${byType().map(([t, pl]) => `<div class="group">${t}</div>` + pl.map(p => { const att = stockOf(p.id), v = U.inv[p.id]; const diff = att - num(v); return `<div class="line"><div class="grow"><div class="name">${esc(p.name)}</div><div class="muted">attendu ${att}${e[p.id] ? ' (dont ' + e[p.id] + ' rentré' + (e[p.id] > 1 ? 's' : '') + ')' : ''}${diff > 0 ? ', <b class="neg">' + diff + ' bu' + (diff > 1 ? 's' : '') + '</b>' : diff < 0 ? ', <b class="pos">+' + (-diff) + '</b>' : ''}</div></div>${stepper('inv.' + p.id, v)}</div>`; }).join('')).join('')}
+  ${npBtn('inv')}
   <div class="btns" style="margin-top:12px"><button class="btn red wide" data-a="saveInv">Valider l’inventaire</button></div>
   </div>
   <h2 id="histInv">Historique des inventaires</h2>
@@ -600,7 +652,7 @@ V.invDetail = () => {
   <div class="card">${list.map(([t, pl]) => `<div class="group">${t}</div>` + pl.map(p => `<div class="line"><div class="grow"><div class="name">${esc(p.name)}</div><div class="muted">avant : ${inv.counts[p.id] || 0}</div></div>${stepper('invEdit.counts.' + p.id, ed.counts[p.id] || 0)}</div>`).join('')).join('')}
   <div class="btns" style="margin-top:12px"><button class="btn red wide" data-a="saveInvEdit">Enregistrer les modifications</button><button class="btn ghost wide" data-a="cancelInvEdit">Annuler</button></div></div>`;
   return topbar('Inventaire du ' + fday(inv.dt).replace(/^\S+ /, ''), 'Ce que tu as compté ce jour-là', 'inventaire', 'Inventaire') + head + `
-  <div class="card">${list.map(([t, pl]) => `<div class="group">${t}</div>` + pl.map(p => { const c = per ? per.conso[p.id] || 0 : 0; return `<div class="line"><div class="grow"><div class="name">${esc(p.name)}</div>${c ? `<div class="muted">${c > 0 ? c + ' consommé' + (c > 1 ? 's' : '') + ', ' + eur(c * (p.prix || 0)) : (-c) + ' en trop par rapport au stock attendu'}</div>` : ''}</div><span class="num" style="font:800 1.5rem var(--cond)">${inv.counts[p.id] || 0}</span></div>`; }).join('')).join('')}</div>
+  <div class="card">${list.map(([t, pl]) => `<div class="group">${t}</div>` + pl.map(p => { const c = per ? per.conso[p.id] || 0 : 0; return `<div class="line"><div class="grow"><div class="name">${esc(p.name)}</div>${c ? `<div class="muted">${c > 0 ? c + ' consommé' + (c > 1 ? 's' : '') + (per.offert[p.id] ? ', dont ' + per.offert[p.id] + ' offert' + (per.offert[p.id] > 1 ? 's' : '') + ' (0 €)' : '') + ', ' + eur(per.valp[p.id] || 0) : (-c) + ' en trop par rapport au stock attendu'}</div>` : ''}</div><span class="num" style="font:800 1.5rem var(--cond)">${inv.counts[p.id] || 0}</span></div>`; }).join('')).join('')}</div>
   <div class="btns"><button class="btn wide" data-a="editInv">Modifier cet inventaire</button>${S.inventaires.length > 1 ? armBtn('delInv', inv.id, 'Supprimer cet inventaire', 'btn danger wide') : ''}</div>
   <p class="muted">Modifier un inventaire recalcule la consommation de sa période et de la suivante, donc le coût moyen des apéros et les ratios.</p>`;
 };
@@ -660,13 +712,14 @@ V.achatDetail = () => {
       <label class="f">Commentaire<input data-f="achatEdit.comment" value="${esc(e.comment)}"></label>
       <label class="f">Payé par<select data-f="achatEdit.payeur">${payeurOptions(e.payeur)}</select></label></div>
     <div class="card">${groups.filter(([t]) => t !== 'Autres').map(([t, l]) => `<div class="group">${t}</div>` + rows(l)).join('')}
-      ${groups.filter(([t]) => t === 'Autres').map(([, l]) => `<details ${l.some(p => e.qty[p.id]) ? 'open' : ''}><summary>Autres (ménage, vaisselle…)</summary>${rows(l)}</details>`).join('')}</div>
+      ${groups.filter(([t]) => t === 'Autres').map(([, l]) => `<details ${l.some(p => e.qty[p.id]) ? 'open' : ''}><summary>Autres (ménage, vaisselle…)</summary>${rows(l)}</details>`).join('')}
+      ${npBtn('achatEdit')}</div>
     <div class="btns"><button class="btn red wide" data-a="saveAchatEdit">Enregistrer les modifications</button><button class="btn ghost wide" data-a="cancelAchatEdit">Annuler</button></div>`;
   }
   const nb = a.lignes.reduce((s, l) => s + l.qty, 0);
-  return topbar('Courses du ' + fd(a.dt), a.comment ? esc(a.comment) : (a.source === 'ticket' ? 'Scannées depuis un ticket' : 'Saisies à la main'), 'courses', 'Courses') + `
+  return topbar(a.offert ? '🎁 Surplus du ' + fd(a.dt) : 'Courses du ' + fd(a.dt), a.offert ? esc(occLabel(a)) : a.comment ? esc(a.comment) : (a.source === 'ticket' ? 'Scannées depuis un ticket' : 'Saisies à la main'), 'courses', 'Courses') + `
   <div class="stats">
-    <div class="stat"><b>${eur(a.total)}</b><span>${esc(payeurLabel(a))}</span></div>
+    <div class="stat"><b>${a.offert ? '0 €' : eur(a.total)}</b><span>${a.offert ? 'offert' + (parLabel(a.offertPar) ? ' par ' + esc(parLabel(a.offertPar)) : '') + ', stock gratuit' : esc(payeurLabel(a))}</span></div>
     <div class="stat"><b>${nb}</b><span>article${nb > 1 ? 's' : ''} pour la buvette</span></div>
   </div>
   <div class="card">${byType(true).map(([t, l]) => { const ls = l.filter(p => a.lignes.some(x => x.pid === p.id)); return ls.length ? `<div class="group">${t}</div>` + ls.map(p => `<div class="line"><div class="grow name">${esc(p.name)}</div><span class="num" style="font:800 1.5rem var(--cond)">${a.lignes.filter(x => x.pid === p.id).reduce((s, x) => s + x.qty, 0)}</span></div>`).join('') : ''; }).join('')}</div>
@@ -722,6 +775,29 @@ V.joueur = () => {
       ${d.vs.map(v => `<div class="hrow">${don(v)}</div>`).join('')}</div>`; }).join('') : '<div class="empty">Rien pour l’instant cette saison.</div>'}</div>`;
 };
 
+V.surplus = () => {
+  const f = U.surplus || (U.surplus = newSurplus());
+  const groups = byType(true).map(([t, l]) => [t, l.filter(p => p.actif || f.qty[p.id])]).filter(([, l]) => l.length);
+  const rows = l => l.map(p => `<div class="line"><div class="grow"><div class="name">${iconsOn() ? icone(p) + ' ' : ''}${pnm(p)}</div></div>${stepper('surplus.qty.' + p.id, f.qty[p.id] || 0)}</div>`).join('');
+  const n = Object.values(f.qty).reduce((t, q) => t + (Math.round(num(q)) || 0), 0);
+  const pl = S.players.filter(p => p.actif || p.id === f.par).sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+  return topbar('Surplus offert', f.id ? 'Modifier le surplus' : 'Ce qui reste, gardé pour la buvette', f.id ? 'achatDetail' : 'courses', f.id ? 'Retour' : 'Courses') + `
+  <div class="card">
+    <label class="f">Date<input type="date" data-f="surplus.date" value="${f.date}" max="${sessionDate()}"></label>
+    <div class="muted" style="font-weight:600;font-size:.86rem">Occasion</div>
+    <div class="occ">${OCCASIONS.map(([i, o]) => `<button class="${f.occ === o ? 'on' : ''}" data-a="spOcc" data-v="${esc(o)}">${i} ${esc(o)}</button>`).join('')}</div>
+    <label class="f">Précision (facultatif)<input data-f="surplus.precision" value="${esc(f.precision)}" placeholder="Anniversaire de Kévin, match contre…"></label>
+    <label class="f">Offert par (pour mémoire)<select data-f="surplus.par"><option value="">—</option>${pl.map(p => `<option value="${p.id}" ${f.par === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="invites" ${f.par === 'invites' ? 'selected' : ''}>Invités / adversaires</option><option value="plusieurs" ${f.par === 'plusieurs' ? 'selected' : ''}>Plusieurs personnes</option></select></label>
+    <div class="group">Ce qui reste</div>
+    ${groups.filter(([t]) => t !== 'Autres').map(([t, l]) => `<div class="group" style="margin-top:6px">${t}</div>` + rows(l)).join('')}
+    ${groups.filter(([t]) => t === 'Autres').map(([, l]) => `<details ${l.some(p => f.qty[p.id]) ? 'open' : ''}><summary>Autres (ménage, vaisselle…)</summary>${rows(l)}</details>`).join('')}
+    ${npBtn('surplus')}
+    <div class="info">🎁 Ces produits entrent dans le stock <b>gratuitement</b> : ils seront bus en premier et comptés <b>0 €</b> dans le coût des apéros. Ni la caisse, ni le ratio de personne ne bougent.</div>
+    <button class="btn red wide" data-a="saveSurplus">${n ? 'Ajouter ' + n + ' produit' + (n > 1 ? 's' : '') + ' au stock (0 €)' : 'Ajouter au stock'}</button>
+    ${f.id ? armBtn('delAchat', f.id, 'Supprimer ce surplus', 'btn danger wide') : ''}
+  </div>`;
+};
+
 V.bilan = () => {
   const st = stats(), m = money();
   const b = bilan().filter(x => x.p.actif || x.nb || x.donne).sort((x, y) => (x.ratio ?? 1e9) - (y.ratio ?? 1e9) || y.nb - x.nb);
@@ -741,7 +817,7 @@ V.bilan = () => {
   </tbody></table>
   <p class="muted">Ratio = ce que le joueur a donné (argent + apports) ÷ son nombre d’apéros, arrondi. En vert s’il couvre le coût moyen par gars, en rouge sinon. Touche un joueur pour voir tout ce qu’il a donné, date par date, et noter un don.</p></div>
   <h2>Consommé depuis le début de saison</h2>
-  <div class="card">${Object.keys(st.conso).length ? S.products.filter(p => st.conso[p.id]).map(p => `<div class="line"><div class="grow name">${esc(p.name)}</div><span class="muted">${st.conso[p.id]} × ${eur(p.prix)}</span><span class="num">${eur(st.conso[p.id] * p.prix)}</span></div>`).join('') : '<div class="empty">Fais un inventaire après un apéro pour mesurer la consommation.</div>'}</div>
+  <div class="card">${Object.keys(st.conso).length ? S.products.filter(p => st.conso[p.id] > 0).map(p => `<div class="line"><div class="grow"><div class="name">${esc(p.name)}</div><div class="muted">${st.conso[p.id]} consommé${st.conso[p.id] > 1 ? 's' : ''}${st.offert[p.id] ? ', dont ' + st.offert[p.id] + ' offert' + (st.offert[p.id] > 1 ? 's' : '') + ' (0 €)' : ''} · ${eur(p.prix)} l’unité</div></div><span class="num">${eur(st.valp[p.id] || 0)}</span></div>`).join('') : '<div class="empty">Fais un inventaire après un apéro pour mesurer la consommation.</div>'}</div>
   ${S.archives.length ? `<h2>Saisons précédentes</h2><div class="card">${archSorted().map(x => `<div class="line"><div class="grow"><div class="name">Saison ${esc(x.season)}</div><div class="muted">${x.nbAperos} apéros, ${eur(x.parGars)} par gars</div></div><button class="btn small ghost" data-a="viewArch" data-id="${x.id}">Voir</button></div>`).join('')}</div>` : ''}`;
 };
 
@@ -822,7 +898,8 @@ function renderSheet() {
   <div class="quick">${[2, 5, 10, 20].map(n => `<button class="${num(sh.montant) === n ? 'on' : ''}" data-a="shAmt" data-v="${n}">${n} €</button>`).join('')}</div>
   <label class="f">Autre montant (€)<input inputmode="decimal" data-f="sheet.montant" value="${esc(sh.montant)}" placeholder="0,00"></label>
   <div class="sgroup">🎁 Des produits ramenés <span class="muted" style="font:500 .8rem Barlow,sans-serif">(plusieurs possibles)</span></div>
-  ${prods.map(x => { const q = sh.qty[x.id] || 0; return `<div class="line"><div class="grow"><div class="name">${iconsOn() ? icone(x) + ' ' : ''}${esc(x.name)}</div><div class="muted">${eur0(unitVal(x))} l’unité</div></div>${stepper('sheet.qty.' + x.id, q)}</div>`; }).join('')}
+  ${prods.map(x => { const q = sh.qty[x.id] || 0; return `<div class="line"><div class="grow"><div class="name">${iconsOn() ? icone(x) + ' ' : ''}${pnm(x)}</div><div class="muted">${eur0(unitVal(x))} l’unité</div></div>${stepper('sheet.qty.' + x.id, q)}</div>`; }).join('')}
+  ${npBtn('sheet')}
   <div class="sheetfoot"><button class="btn ${sh.edit && !sheetSum().tot ? 'danger' : 'red'} wide" data-a="shSave" id="shSaveBtn">${sheetLabel()}</button><button class="btn ghost wide" data-a="closeSheet">Annuler</button></div>`;
   panel.scrollTop = top;
 }
@@ -830,7 +907,7 @@ function renderSheet() {
 function render() {
   if (!S) return;
   document.getElementById('app').innerHTML = V[screen]();
-  renderSheet();
+  renderSheet(); renderNp();
 }
 
 /* ================= Scan de ticket ================= */
@@ -1264,7 +1341,55 @@ const A = {
   pOrder: () => { U.pRecent = !U.pRecent; render(); },
   delV: d => { S.versements = S.versements.filter(v => v.id !== d.id); commit('Don supprimé'); },
   stp: d => { const k = d.p.split('.'); let o = U; while (k.length > 1) o = o[k.shift()]; const cur = num(o[k[0]]); o[k[0]] = Math.max(0, cur + +d.d); d.p.startsWith('sheet') ? renderSheet() : render(); },
-  openCourses: () => { if (!U.draft) U.draft = newDraft(); U.scan = ''; U.scanText = ''; go('courses'); },
+  openSurplus: () => { U.surplus = newSurplus(); go('surplus'); },
+  spOcc: d => { U.surplus.occ = d.v; render(); },
+  saveSurplus: () => {
+    const f = U.surplus;
+    const lignes = Object.entries(f.qty).map(([pid, q]) => ({ pid, qty: Math.round(num(q)) })).filter(l => l.qty > 0 && prod(l.pid));
+    if (!lignes.length) return toast('Indique ce qui reste avec les + / −');
+    const date = f.date || sessionDate();
+    if (date > sessionDate()) return toast('La date ne peut pas être dans le futur');
+    // 22:00 : après l'apéro (20:00), avant l'inventaire du soir (23:59)
+    const a = { id: f.id || uid(), dt: date + 'T22:00', lignes, total: 0, caisse: false, payeur: null, offert: true, occasion: f.occ, precision: f.precision.trim(), offertPar: f.par || '', comment: '', source: 'offert' };
+    const i = S.achats.findIndex(x => x.id === a.id); i >= 0 ? S.achats[i] = a : S.achats.push(a);
+    const n = lignes.reduce((t, l) => t + l.qty, 0);
+    U.surplus = null; U.newIds = []; screen = i >= 0 ? 'achatDetail' : 'courses'; U.achatView = a.id;
+    commit(i >= 0 ? 'Surplus modifié' : '🎁 ' + n + ' produit' + (n > 1 ? 's' : '') + ' offert' + (n > 1 ? 's' : '') + ' ajouté' + (n > 1 ? 's' : '') + ' au stock');
+  },
+  npOpen: d => {
+    U.np = { ctx: d.ctx, idx: d.idx != null ? +d.idx : null, name: '', type: 'Boissons', prix: '', seuil: '0', apport: '', icon: '', from: '', alias: '', qty: 1 };
+    renderNp(); setTimeout(() => { const i = document.querySelector('#nppanel input[data-f="np.name"]'); if (i) i.focus(); }, 50);
+  },
+  npClose: () => { U.np = null; renderNp(); },
+  npType: d => { U.np.type = d.v; U.np.icon = ''; renderNp(); },
+  npIcon: d => { U.np.icon = d.v; renderNp(); },
+  npSave: () => {
+    const np = U.np, name = (np.name || '').trim();
+    if (!name) return toast('Donne un nom au produit');
+    let p = S.products.find(x => norm(x.name) === norm(name)), existed = !!p;
+    if (p) p.actif = true;
+    else {
+      const prix = r2(num(np.prix)), apport = np.apport === '' ? 0 : r2(num(np.apport));
+      if (np.ctx === 'sheet' && !(prix > 0 || apport > 0)) return toast('Indique un prix moyen ou une valeur si ramené');
+      p = { id: uid(), type: np.type, name, prix, seuil: Math.round(num(np.seuil)), apport, lot: 1,
+        alias: [...new Set([norm(name), np.alias ? norm(np.alias) : ''])].filter(a => a.length >= 3), icon: np.icon || (ICON_CHOICES[np.type] || [])[0] || '', actif: true };
+      S.products.push(p);
+    }
+    U.newIds = [...(U.newIds || []), p.id];
+    const add = o => { o[p.id] = (Math.round(num(o[p.id])) || 0) + (np.qty || 1); };
+    if (np.ctx === 'draft') add(U.draft.qty);
+    else if (np.ctx === 'achatEdit') add(U.achatEdit.qty);
+    else if (np.ctx === 'surplus') add(U.surplus.qty);
+    else if (np.ctx === 'sheet') add(U.sheet.qty);
+    else if (np.ctx === 'inv') U.inv[p.id] = (Math.round(num(U.inv[p.id])) || 0) + (np.qty || 1);
+    else if (np.ctx === 'unk') {
+      const u = U.draft.unknown[np.idx];
+      if (u) { const was = u.pid; u.pid = p.id; if (!was) U.draft.total = String(r2(num(U.draft.total) + u.price)).replace('.', ','); if (np.alias && !p.alias.includes(norm(np.alias))) p.alias.push(norm(np.alias)); }
+    }
+    U.np = null;
+    commit(existed ? '« ' + p.name + ' » existe déjà : ajouté' : 'Produit « ' + p.name + ' » créé et ajouté');
+  },
+  openCourses: () => { if (!U.draft) U.draft = newDraft(); U.scan = ''; U.scanText = ''; U.newIds = []; go('courses'); },
   resetDraft: () => { U.draft = newDraft(); U.scan = ''; U.scanText = ''; render(); },
   jump: d => { const el = document.getElementById(d.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   ovClose: () => { ovClose(); scrollToDraft(); },
@@ -1280,9 +1405,10 @@ const A = {
     S.achats.push(a); syncCoursesDon(a);
     U.draft = newDraft(); U.scan = ''; U.scanText = ''; commit(pj ? 'Courses enregistrées, don de ' + eur(a.total) + ' pour ' + pj.name : 'Courses enregistrées');
   },
-  delAchat: d => { S.achats = S.achats.filter(a => a.id !== d.id); S.versements = S.versements.filter(v => !(v.courses && v.achatId === d.id)); U.achatView = null; U.achatEdit = null; screen = 'courses'; commit('Courses supprimées'); },
+  delAchat: d => { U.surplus = null; S.achats = S.achats.filter(a => a.id !== d.id); S.versements = S.versements.filter(v => !(v.courses && v.achatId === d.id)); U.achatView = null; U.achatEdit = null; screen = 'courses'; commit('Courses supprimées'); },
   viewAchat: d => { U.achatView = d.id; U.achatEdit = null; go('achatDetail'); },
-  editAchat: () => { const a = S.achats.find(x => x.id === U.achatView), q = {}; a.lignes.forEach(l => q[l.pid] = (q[l.pid] || 0) + l.qty); U.achatEdit = { date: a.dt.slice(0, 10), total: String(a.total).replace('.', ','), payeur: a.payeur || (a.caisse ? 'caisse' : 'perso'), comment: a.comment || '', qty: q }; render(); window.scrollTo(0, 0); },
+  editAchat: () => { const a = S.achats.find(x => x.id === U.achatView), q = {};
+    if (a.offert) { a.lignes.forEach(l => q[l.pid] = (q[l.pid] || 0) + l.qty); U.surplus = { id: a.id, date: a.dt.slice(0, 10), occ: a.occasion || 'Autre', precision: a.precision || '', par: a.offertPar || '', qty: q }; go('surplus'); return; } a.lignes.forEach(l => q[l.pid] = (q[l.pid] || 0) + l.qty); U.achatEdit = { date: a.dt.slice(0, 10), total: String(a.total).replace('.', ','), payeur: a.payeur || (a.caisse ? 'caisse' : 'perso'), comment: a.comment || '', qty: q }; render(); window.scrollTo(0, 0); },
   cancelAchatEdit: () => { U.achatEdit = null; render(); },
   saveAchatEdit: () => {
     const a = S.achats.find(x => x.id === U.achatView), e = U.achatEdit;
@@ -1397,7 +1523,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.f) {
     const v = t.type === 'checkbox' ? t.checked : t.value;
-    setPath(t.dataset.f, /^(draft\.qty|inv|sheet\.qty|invEdit\.counts|achatEdit\.qty)\./.test(t.dataset.f) ? num(v) : v);
+    setPath(t.dataset.f, /^(draft\.qty|inv|sheet\.qty|invEdit\.counts|achatEdit\.qty|surplus\.qty)\./.test(t.dataset.f) ? num(v) : v);
     if (t.dataset.f === 'sheet.montant') document.querySelectorAll('.quick button').forEach(x => x.classList.toggle('on', num(x.dataset.v) === num(v)));
     if (U.sheet && t.dataset.f.startsWith('sheet.')) { const b = document.getElementById('shSaveBtn'); if (b) b.textContent = sheetLabel(); }
     if (t.dataset.f === 'draft.total') { const b = document.querySelector('.total b'); if (b) b.textContent = eur(num(v)); }
@@ -1408,9 +1534,16 @@ document.addEventListener('change', e => {
   if (t.dataset.f === 'draft.payeur' || t.dataset.f === 'achatEdit.payeur') render();
   if (t.dataset.s) { S[t.dataset.s] = t.dataset.s === 'resteN1' ? r2(num(t.value)) : t.value; commit(); }
   if (t.dataset.ap) { const a = S.aperos.find(x => x.id === U.apId); if (a && t.value) { a.dt = t.value + 'T20:00'; S.versements.forEach(v => { if (v.apId === a.id) v.dt = a.dt; }); commit(); } }
+  if (t.dataset.unk != null && t.value === '__new__') { // « ➕ Créer ce produit » depuis une ligne de ticket
+    const i = +t.dataset.unk, u = U.draft.unknown[i]; t.value = u.pid || '';
+    const nom = u.text.replace(/\b\d+\s*[X×]\s*\d+([.,]\d+)?\s*(CL|L|ML|G|KG)\b|\b\d+([.,]\d+)?\s*(CL|L|ML|G|KG)\b/g, '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+    const units = unitsFor(u.text, {}, u.qty || 1); // pack 6X50CL → 6 unités, prix à l'unité
+    U.np = { ctx: 'unk', idx: i, name: nom, type: 'Boissons', prix: String(r2(u.price / units)).replace('.', ','), seuil: '0', apport: '', icon: '', from: u.text + ' · ' + eur(u.price) + (units > 1 ? ' · ' + units + ' unités' : ''), alias: u.text, qty: units };
+    renderNp(); return;
+  }
   if (t.dataset.unk != null) { const u = U.draft.unknown[+t.dataset.unk]; const was = u.pid; u.pid = t.value; const tot = num(U.draft.total) + (u.pid && !was ? u.price : !u.pid && was ? -u.price : 0); U.draft.total = String(r2(tot)).replace('.', ','); render(); }
   if (t.dataset.a === 'scanFile' && t.files[0]) { const f = t.files[0]; t.value = ''; scan(f); }
-  if (/^(draft\.qty|inv|invEdit\.counts|achatEdit\.qty)\./.test(t.dataset.f || '')) render();
+  if (/^(draft\.qty|inv|invEdit\.counts|achatEdit\.qty|surplus\.qty)\./.test(t.dataset.f || '')) render();
   if (/^sheet\.qty\./.test(t.dataset.f || '')) renderSheet();
 });
 
