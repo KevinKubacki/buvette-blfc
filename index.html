@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- BUVETTE BLFC · index.html · version V9.00 du 20/11/2026
+<!-- BUVETTE BLFC · index.html · version V10.00 du 10/12/2026
      1) GitHub : fichier « index.html » du dépôt buvette-blfc (l'appli installable).
      2) Apps Script : même contenu dans le fichier « Index » (accès de secours via /exec?cle=CODE).
      Contexte et fiche de référence : CLAUDE.md (zip buvette-blfc-complet) -->
@@ -157,6 +157,52 @@ tr.click{cursor:pointer}
 #sheet .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
 #sheet h3,#npov h3{margin:0 0 12px;font:800 1.4rem var(--cond)}
 #npov{position:fixed;inset:0;z-index:36;display:none}#npov.open{display:block}
+#regov{position:fixed;inset:0;z-index:34;display:none}#regov.open{display:block}
+#regov .bg{position:absolute;inset:0;background:rgba(0,20,70,.45)}
+#regov .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+#regov h3{margin:0 0 10px;font:800 1.4rem var(--cond)}
+.mbtn.wide{grid-column:1/-1;min-height:70px}
+.tabs{display:flex;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:3px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;font-weight:600;font-size:.84rem;padding:9px 2px;border-radius:9px;color:var(--muted)}
+.tabs button.on{background:var(--blue);color:#fff}
+.ev{display:flex;gap:12px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left}
+.evi{font-size:1.7rem;width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mini span{font-size:.75rem;font-weight:700;background:var(--soft);border-radius:99px;padding:2px 8px;color:var(--blue-d)}
+.mini .okc{background:var(--okbg);color:var(--ok)}
+.bar{height:6px;background:#E4E8F0;border-radius:99px;margin:8px 0 3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.lbl{font-weight:600;font-size:.86rem;color:var(--muted);margin-bottom:2px}
+.h3{font:800 1.1rem var(--cond);margin-bottom:8px}
+.chk{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #EEF1F7}
+.chk .box{width:26px;height:26px;border-radius:7px;border:2px solid var(--rule);display:grid;place-items:center;font-weight:800;color:#fff;flex:none;background:#fff}
+.chk.on .box{background:var(--ok);border-color:var(--ok)}.chk.on .grow{color:var(--muted);text-decoration:line-through}
+.ck{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#E4E8F0;color:var(--muted);font-weight:800;flex:none;border:0}
+.ck.on{background:var(--ok);color:#fff}
+.plus{display:flex;align-items:center;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex:none}
+.plus button{width:34px;height:34px;border:0;background:#EDF1FA;font-weight:800;color:var(--blue-d);font-size:1.1rem}
+.plus b{min-width:42px;text-align:center;font:800 1.05rem var(--cond);color:var(--blue)}
+.plus.zero b{color:var(--muted);font:600 .8rem Barlow,Arial,sans-serif}
+.accs{margin:-2px 0 6px 40px;padding:6px 10px;background:#FFFBF3;border:1px solid #F0D9B0;border-radius:10px}
+.accs .r{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:4px 0}
+.accs .r b{font-size:.82rem;min-width:26px}
+.pill{border:1.5px solid var(--rule);background:#fff;border-radius:99px;padding:4px 9px;font-weight:600;font-size:.78rem}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.accs input{width:70px;padding:5px 7px;border:1px solid var(--rule);border-radius:8px;font-size:.85rem}
+.ext{font-size:.68rem;font-weight:700;background:#FFF1DA;color:#9A5B00;border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.card.soft{background:#F6F8FD;border-style:dashed}
+.av{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:.9rem}.av.cb{background:var(--red)}
+.num{font:800 1.05rem var(--cond);white-space:nowrap}
+.total.part{background:var(--okbg);color:var(--ok)}
+.pos{font:800 1.15rem var(--cond);color:var(--ok);white-space:nowrap}.neg{font:800 1.15rem var(--cond);color:var(--red);white-space:nowrap}
+.pig{font-size:.75rem;font-weight:700;color:#9A5B00;background:#FFF1DA;border-radius:99px;padding:2px 7px;white-space:nowrap}
+.pigbox{background:#FFF8EC;border:1px solid #F0D9B0;border-radius:14px;padding:12px 14px;margin-bottom:12px}.pigbox .line{border-color:#F3E4C8}
+.giftbtn{display:block;width:100%;border:2px solid var(--red);border-radius:14px;padding:12px;text-align:center;background:#FFF6F6;color:var(--red);font-weight:700;margin-bottom:12px}
+.giftbtn small{display:block;font-weight:700;color:var(--blue);margin-top:4px;font-size:.86rem}
+.bvt{border:1.5px dashed #A9B7DA;border-radius:12px;background:#F6F8FD;padding:10px 12px;margin-bottom:12px}
+.sw{display:flex;gap:10px;align-items:center;margin:8px 0;border:0;background:none;text-align:left;width:100%;padding:0}
+.knob{width:44px;height:26px;border-radius:99px;background:#CCD3E0;position:relative;flex:none}.knob:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.knob.on{background:var(--ok)}.knob.on:after{left:21px}
+.tgl.part{background:#FFF1DA;color:#9A5B00}
+pre.msg{white-space:pre-wrap;background:#DCF8C6;border-radius:12px;padding:12px;font:.88rem/1.45 Barlow,Arial,sans-serif;margin:8px 0}
 #npov .bg{position:absolute;inset:0;background:rgba(0,20,70,.5)}
 #npov .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
 .gift{display:block;width:100%;border:2px dashed #E6B8BA;border-radius:14px;padding:14px;text-align:center;background:#FFF6F6;color:var(--red);font-weight:700;margin-top:10px}
@@ -217,13 +263,14 @@ textarea.json{width:100%;min-height:110px;font:12px/1.3 Consolas,monospace;borde
 <button id="status" data-a="retry">Chargement…</button>
 <div id="app"><div class="empty" style="padding-top:40vh">Chargement…</div></div>
 <div id="sheet"><div class="bg" data-a="closeSheet"></div><div class="panel" id="panel"></div></div>
+<div id="regov" role="dialog" aria-modal="true" aria-label="Règlement"><div class="bg" data-a="regClose"></div><div class="panel" id="regpanel"></div></div>
 <div id="npov" role="dialog" aria-modal="true" aria-label="Nouveau produit"><div class="bg" data-a="npClose"></div><div class="panel" id="nppanel"></div></div>
 <div id="toast"></div>
 <div id="scanov" role="dialog" aria-modal="true" aria-label="Lecture du ticket"><div class="box" id="scanbox" aria-live="polite"></div></div>
 
 <script>
 /* ================= Utilitaires ================= */
-const APP_VERSION = 'V9.00 du 20/11/2026';
+const APP_VERSION = 'V10.00 du 10/12/2026';
 const LOGO = 'data:image/webp;base64,UklGRgAvAABXRUJQVlA4WAoAAAAQAAAAxwAAxwAAQUxQSGUBAAABgOS2jSBJ//+0rzNVjrI9M8BGxATwB5qXysqBgnK0l1wpJBeryPUSUnK8VJ0sdadK5YlSe5pUnyT1p8iII2TIfhm0W4YtlnFrZeBOGbpQxq6Twbtk+CIZv0YElojCCpFYIBqvi8jLovKqyLwoOq+J0Eui9IpIvSBaj4vYpUXtUZF7UPSuK4IPieIjInlR0bymiH5TVK8oshcU3euJ8OVE+WoifTHR/nhE/MMR9Y9G5D8Y0f/xkgV+SWSFP1myxP9ssQN+srABviTwx8cL9ngwcMejgTkeDrzxeGCNxeCM1WCM5eCL9WCLBeGKFWGKd3tiTVhiUTjiTEOc6od1YYeT3XC2GZaGF863wo1OuNMIt/rgXhvc7IK7TXC7B+63QEMHdDRAy/noOR1VJ6PtXPSdisoT0Xoeek9D9UmoPwUTzsCQ/Ri0G8P2YuBODN2HwbswfQsc3ofJm/B5B1rPwu8JuH4Nf6AAVlA4IHQtAACQgwCdASrIAMgAPj0YikMiIaEXS25YIAPEthetNOGoScUz5mLToYgByDfAP0A/gGgAfwCBQPwAuLCPf7+1/279l/zC+Uqo/1b+yfoX+2ftZ8j+63ovy7/Kv2L/gf3//KfsT8vv8t6kP0H/zPcE/UD/g/3//Ofrv8Y3qm/c71C/1X/JftR7rf+//bj3kf2H/V/s/8Bv9R/1H//7FX0FfNv/6/7qf//5ZP25/az2j//znr36W/hv+o3rR/iP6/+MPnb5DO/HsP/dP/L/mvvN8pPGh1n/vPQr+RfWj7N/cP2i/u37Y/h/+u/u/5a+bfyO/evtq+QL8T/jf9c/tX7L/4j9ovWq7ebbf89/zPUC9aPmn+C/vn7nf3L9y/ro7e+iv2L/x322fYD/Lf6R/jv7V+5/9k///2R/xPB29I/3fuAfz3+q/6n+0f3P9r/ps/rP+1/lv9P+1Pt9/SP8B/v/8b/nf2y+wn+Uf0v/N/3P/N/9//D////x/db/8PeL+63tA/sz/9XJDuTAYJdxvx/njqzWXeVyx8xkpIQ4MpoTIwjHzsz8sqyXIq29q0vA3MYMba1QJcoEhdga8pv6EDXlBGPSpvd4I4em//7mipB8HOlGwRKdaHtpf3AUeY4vdrsVmGtrAhsfuG2STA9S98/7o1pONUzlk6q0llCZO2/O/ljp5vPMeDJfF/tMtf6ZS895lWCPXN6uFoTLGpq3yIN2dzOhiOB9KN23tVYGRuYcRt8eSOXGu/pPcs5DehpTTceI3dX5qrYbjbfWm7zZuzW3A0Hi8tPs4UnqL125NokNCWNX23GN5oqZUsQDkLMGP/8vO7TVoatzrRrLrIj3F7C8jSPKYFzRro9CmZBLMmntOEhs2+0uetFJac4iqJxTG2Jymg1yXhUevanpaDHXMFk4u/wFqDq3T6mEY+sLii8+zya6e4z5ab8uhqPphMC87JoNU6F4mIfbT0WUwNNor1ROjfZmUtXnP2RcEcwa7vELhP/aV/aHlixsfGqbcfEDa8e5F03I94kLBbWYMmFEN3znMcuQbdCsH7lI0EWk/hz1ljJji+CJeksWImMre2Zy332CqFm+L/nelawSv6YlXLot6GXE3Wl/zhpaKe78IqdrPEn74cfYB2lmkIRJpY/OraKGxJQ1nySpmE/nlmT1fRWmvioq1ygQK60sbigE+jjH/7fCcJBzDlLeIkSAZKEnNKMe7ZTQKjJ83+xsHrIabhmp6gpJ61qyUNLkzQGipd6S6esbTYHHSxM+qjCdqFOljMIeJVHV3bQPv0D27W0du+qBlGvUJYG2uPyXEDe2oHyGJGnj4QeZBVcU9TYxSXvfecAb1bM/DCgmVIqXFfMnQnQQXfPcNPh+uZ7fi+5gDXn4i94dgw2AgogkuHWZ8Dj8Ftx7e27FPu8RQAD+9JMULM5//+vT4sU8aQA1An0ijCExzS0i48mdRXHk8DuekjA25+thTczoVc3TGIQ1sCpdYfuAsvECpA/2cVjShn6Sw77FL4ePbmCvOef+0eay92ULZ0wGhEGDDOfFpfp+8zdqzML51q7ETHsbz/pkkaAliglcSYtB0oOF1UYmO1HppNLbcaa8zBt7IxTkFk6BVJK/tf2001/bq6mi3yztl8aPnHcd9x/+uqtmhhBWMk2lc9yoyQ/BziNlJ8M/Ug0U7+mJVRewjTuLtSLU8NfuB8WryYvupM1uK/nbSxOyx+qp/mWmRCIGsiMxk3qZADHG1XP+lE/rL0a1cJ0NpyxoptsUSVBnmADFp9OgyBF8awZbdX9j8B3nV/mWC4ARGZcDVH3wssPPZUoyG7ek4LuYOL670/068WOAgam/Nblx59RsK8PWjkohp0oZpo2CCj6BACR/2uFAf/4MgvxzOlxf2s/Qf9pdH1IPSdrlr+jcZPO6idTQrv+//2iP6mPsXxOA79/9l70YFG+xqMv8nPB/f9tfqmUowXo4PldVY14jy0I5VrTLg44T+UuPodlydiXlFm3ihXWxD6H2PrL83l8CJox56iowB8LIACfYgGY5Znla9TgvE+bR8I+/zOsvvCRjDUoK6KLgq1NHaWzI6nGxCR6RyoUAxb2oUzZeFhIxsPlV2Xx2cZPcfV//l72T4CTlncaTqs3q8PfPzC54pzhvgmgY/FAOTAzQZJqQvydb6xNfz59itgKrFdk0LOT3zLUedTdnwFu5lGHsvTqN+WqRJPtT7mfCdVeg1xi5RP0gClw1t5W+JqlLlaAl8CJ2pYAgdqrWwAopB3bhM1PYRHkiTGbP2+KENOPBAgrgNfnJzydXnJcu1dbyKWjgwZq8i1FTu/LUNjs32XFiKeId04LMT4Pero+P2m85/VbFWxRoe7V2WbBisOmEX4RSpgv4bMEqUXOVsE67tIZ5n/nNAqfqGDM0c0f/Q5uL/yNfo4lwOvvcnbpIDuLleYly5XxU/blh1d3e3e0qoPZrl2c01Rr1awsV8OO7tv+E+0DC/5VGE6RyY4zNsM/r0PhXyC27adXyEVpGxfBBm1vlrjxL8X/lwR7DYPj/Fwgv0RY8sjiVbLt6bELXBALTLOrcxnbR9bsSoqvsEc+1U5Q+sa1ym4tLgPDVTmM0J4rbP4EPXr2R74BQXTbOsAuD5XkAyzhyz5OZ1Wbk3aia5oW0SAX7S41sUf81HZy1zszIc0lsMI7hSEZ7VCSlNjlDUy0LrqoeCpdw+m73swXgRbsF5KuM5qDO5EMnyrll2virWpDV0+fN0N2Jq/1AR5TTxfdlJ53WRuMd9hPWAFItMquqCY7XplpRGspCdeh0m7ypBcj38P0m1ZnDsPwnRn5BW0z9slSCVe2Ps7DYoYj5e3AgXk06+48Y7Ig/Gg4G3/MwGltbnkHCfWVnmPBvQ8GkQzofXSfo87Oxfw7wtVz66cs+Znr9SCgYD+hNlnzIJpq8Ydy4Xy/ikK70X339oM/9Op6Nf/Cn/P3ZqETHzzNHqe4vvCJf4VIywbV7PqmpJDoNVldHsBEkSfEfntKlQg9kAQn9q1niLiCFsHM07n8vwSvs1ybmgqkbrNaEQm9QcAisVXpA6x5VSkqtfijn0v1tCLmVDkfHujpLj0sNzJ8qvHYxiJP+BL68tZAhOWRwSdTVxbA4LV2MtGRUTbTGRmQyoXjsol2wI7dj1um2kHGZ/HplAwUdodkAUWcrM1Jkvv0tvEuxSLgj/0h6qwf/xJvARmVt2XpJLug1CemQf3ur/AlOm9OcWgjhTHaHLegmXbV1nIgtcCw1VpDxwOKe+Vdp+1Xbsq65wwoBZnIwAO7Y/dQI4pdGZT9bPgBD5fm3OliUPr+EMSfteT6i7Dt0zI13cDwPsuGYLPKC1TUu8+Ci1FGo4BXWUwMzlYh1tTMamK0MC9U2yk38iba898nPKb3sRmEr20B3+yA5Lw+RVf3cAA58LqRL4SyPJKomHlSXoN56K1S+LdDTOmlbNpj0yGQOzDtkHwyrOMUZ3qCMNtTwrvXu7MnXeSM8DtTsv03/GEvzalC3rmKlTzrrDRYlgAQYwr35eTpm5R2pqD/qWupM0nTkQq2HAIA5MqinGiEZJLLk8f8n5Clt8BgivQi4JdT/2bl0z9b9+Wa0jx0HXWY/MU1n3AeCprnQy1EqgnElKo9UMeQfy9HZc/zWZWBOxDC4v554mV5S68mmjphr/zPYOXjxb0aUcTe8aLsF1gqdYsV4V4P/Kl2arzCSX1o6qOAyo1P9t6jlmIGk9BHKi7OODVsI0E4ZYOTkrntRCNVf8YfMvC5Et9Bt3A9afevX64yyM3dj9veQL9BgPcX9muVDyw+m2q97ENvOnHsqs9OSOeLBGNjuE1xxBo/goWrcI7lH9bkVslDxpTSGKJxZ2fB/osW3FVL0k6izj7ElwQPaAavoaUboAO1t3TKH4U4ytMrYk1EaDp8pz8K6lUBqLI/5c3EIH+y6e130Jpo6AusK3D5yD9y/6HUGDy2o/aF2tisLeSGoMQzvw2OuKFv///XVxUa74yeuvanZQjUX1peBZfdmVpy/5cTO3u9Z6skxQf4muGup2Mk9GEXmQnSavGjuilptXMVTPTm93FdYh3HMR8RRixEEf5JK8LUhXQ4Blep6/4JBWF7RcGo7tchDvvccDVzw2vq092gB5WXRl4x51fh0P3gI2q+U4ntGMSbqybxBxmiEmqWpYT+/3GFGCTZdTAxlkFHIkhFZrQ1dIGtfnO2W2UuQr6iLbNZybTzMsv6mqN8Zfes6DWeCCLV6dj9JM9/XSXpRXnxISRstVHkItI/hNhhdlDzyOI8w9xElZVPsbwFAAHnENpV8A8Rsb9fkQumN9LZhlYJl1CxZPnwiyt03ebJj3X3Mq8UbytKGLEp7EsMldFiUs7QwvvPilC0QnYFL42wXB2rV7FIpBFSEkFQIvuyQ6KKVloca9Eu7oB2YjRgjXeULotHC7RzeHa21uKeAYlYFoxOUwhDwZon33uAF9MGNPHauilRknT5TCeIXQjD2Mj0A/DMziCp2Dsmo0xJU74QgCstlamYAgCbk9IYxGXnrC2wn1TAy0kzsGuW+GH51a1QZuPj8FamlZ3npgIRu4GyWNVCOeTtFdC8nRVT0X4vCcHaf1aChZ7V/IBrPZpWP8rYg1NxKcJMfW2w1+xF4+LsA6bKv2r98KCI/JLYbODtxQaGMhxWh3wBzjx7h1sycv5mWT1dbcySJlz8bKpvz3EC/n0IKVZAeGO//h0Y+8aSQ4Tc7imKSXZlXjh9QT4aTCeVmZJqBHJehwP1MnQpojp6xhvM9kRkKIh9I3dFQuXMhQzPS9Elb4tagBZH6kFGha+KFAb02zJ074CS4oU5RGxJPg7YKYb78vm50widbykV9RBpesH+zvlHye6AzfdLnfW4Y83azUsy9lqLpOz+Mmd9R3RfCIw+/hLtIgtkKLbRNWDDmC6dL5kAyQJrUcsrhTm3mMND+LV+mZ0nT1cTk5w6rI2E9B4QjIrZqats9Oydzc5evuwgjMTqiMkt82on3GrkzxR6UHkMg/x8RtEhodY5yqng/Uinx+DRkNutNMF1cl725LbfVBXFn0F8Ebz+Tj7oYejNVdp+3AyP9RnfbRzdIs9HOlZWsDzanROF8HT374rBUBcure6CzKELUS3CzjOxvH/WJ8wnkSWj3GvcWA45OOzHDZpaLvhE5KFhkdJWASSA5uBN8Kqzl2qyBFZb1qUMA8ZSlkujqcbLXJiUtmbf6eHlZX3kWEVISVj9Rcrsr18u9YJWVSkhjXWMx2zygBXugydca9uO5VvVaqN9V56x1C1R0Sx8CDtvER+m8QvJ66wE9fWTO5Bz4Ga8WQQ/TTWrowACbE0clSeY9/OXWQOxYtJ1oHtDnrsAvzMKgpfKnucUls4VJfvhNDPfNsV7UsnaW0PCYMxtMOMg/rVUShinyJGg+N8AEkicYmbXklcU8ikuJBlPx1C7FrY1yFB7q/Thjdsgy/zlUR5aZudGJHfzmKit0YNyvI2dB/IBgnz9qtQgfOwyzWTZS3IWiM0od5JvlsKzX5o20sjJGoxLxEHq3KaUvAR+pnd6l6FqcFBWkUHc4mxuK3EEIPMzCNrZIok1KNkNRwqbOn/4FxOww+V1llmsYnogzokBkoziym9dLGc8GTSHrhfvk8Z3K2REbnYYJRIkl+jyDkJ8UIfdanpVYPb3v5kUL1apwCHoIWGKZxR3sYLnuUKcYR48rPlS2OLJDPCNTwZ/gttpFGtw2UxIvIw/mMgGlT7bJXRoN8v0Jt3WP9Iw+7fnhxiGPX25AfBxTv8PHstSNHOCd7nqmuJXDps0kbrrn6sq3BR7rSstYiGKsk10XJjF6kIdzpgGGDvzP7oNDKkY1Kiib5X4mc2KwMT1a8JzU26bOO8xH+RXPotNOFU+WNuj5H5xpLcwVTEmgQkOf8E6T7PzD4TG/PxG4+5gwjRH05Z2gEXpoE2faAYR46MVuHt4sBbIF/u/4RXMFxOtLJ9OLUMAChOS038HEWuLHMgJ6gfcHkf7BzpyCD1gbUSqQ4qRNpfk5y4nSPYrUzXWIHdqWdiPnQGiuk4n1xzga0gEyv90ak8wRQI4vZNPYFqYfaIvsymWT9OHTwoapqm2zZu9ViPzXcaxdoWC+/NioCw8wxq79yVjnpZIBp0mVYc66RdW6UVsClXgoBx3z0pZh00r6V2p76/azY93RhQeXWXVbQpxVjpo59+bOhyqMpFEcVfxVICH8DPtRM0S8HVbdAPwantgKAmq84iptGddUbvQHD3QcFuF9ntorPSQ04p/kBUSee2UhbN2XSozDeECeK1Jmx7uO4t+CkWi865bOQ9iQ9bmPBiVfsfBJoOFbsTtm4AGygskDzXhaegaZZ0seZrVVtI4Amkqz8kOlUHDyIsaq1V+BZQFfsYOw+2Z8fAS66vi2hqw3u6Ywfzho0aRNYCGqy645IttECXU4vzjPRNpJkAaHsPVWLORMUmLcJfeIlz4Yag0W3CLvoubmhuM7UV20kD/7icNPUs+v1sqCDS4w4QoHtAkXQxnx9NzH//i+rnXdyZV8IR1wglbg96rDjgNcF6C2unJwyNQo5NjXpGZNDm1pyIcoEAy6ijgZNUssUWYKHYQajo5FlLyk/yG8iswIXmm5ZzU5M5hUkzxA81Qs4UNKUV4yzNoIGdiqBAe+2A6etF/trbIxW2sW54AzQbxQFerJlb8nzfAbjhLmzOpSCr8uumwe6vae4+QnPK6Q7Moxi2tH+jdXaHoleCW5s9z0ywJdB6fwUNf6FHwHbyid+TeO6ni7UE75Odyz8nqEerbgozSNsX4IlzS0LNtKfB6vgPf0vTtWiXD8Mkcf6NXvsLfAZjbS0+cLB57b9r0Mnb7EKrd/QgxbUqtZF4HBwRDk1faCM12Ap9Q5p4SZrG/S2gfOYeeor/J8GDBIJPAEcyZvGWUpCgFZ5fJgdAN9zNbaGERliSI/0GMzjk2GvdVIKcgJOL4c44FiIeqkgovzPhjKhwZtvHj+BG9rGHPg8D8pS9O3H70uxgljH/MGQgw3qIodb4qeYUyj/lD2cTO4M9M++OVTa2l+K5qWLib5zzSWd6G9p3f5vD5SVxnb/FCjqrO9fhYtH09bghvRA797Ntu7k1+rluhJcRUl1rx1VhhtTKgFDkqpTwIdBFk3prhhT1Uzm7rXU3O88f9L8omvy13GDSAHx064/Wc3+v9R+AMA+tVf4kVNSLjXvMTh1fOFflPgnx6BIlVIZUEeoXv+tf5At6CQbZU5aSQFXxMzWYAtnqr+GrFvkwa5xQ1HVO+FA5y5/KAfhUVt2aMK7ScZnRRKwQDFTeFuX1YOUo5p0pPKn1wV0OZO7bNmJ0PdE530j/qztNneXl0+WnGApIFXMoVKIzas7w49XtriXIco5eZQYKP6BrdgH19Z3J1VbKG9rfNHnqQg5FXtUrtMmgH4nIcFSIpcqiLkCW6nORpkLRXE1NAuWOLEMfCYdKZktFQLBK/JtxkTsndyZh5rlLmpOikYltIz08yCi6CZPPzcatI6/beEv62iMGuFststqi63y/SQBQBojdmmeSSnOALijWNfDGq1XANipURkTAphHxS1uLnJeGEaSsM83ECo8+d/ELw3y/AEfjqIqGChlIsomQtixKIY3AXBy4oyb5q2YM1jUaU2l5SR7Qi/gDk+7QgWUlbuvksaLY1Byl5mGlkYCU/OCXCNlAqIwPIp7vtmM3RXTHk2ustLCYW+er7uC+ysk5EddMlvlxNrbfibGdq1dhzvUAbehLt6G257FO1cMwZCYPunuhEgzDhdCMgTPaIqlYnijdZ/zNG1zY9JRzGOvo5bks9NH88hrkBGERkYIvpEpAQw1udnkArQEDXJuUs+W5H1uvtXzrHZbRlQQJMD1ISyuzDPuzJOop2+eEkFzpEADzHOHbz4kuS4gw6PErvL7hIWdUo+1SWRHiLLYYbsiiJoLCKrDY5HGFHxNJ+m+hr1p1Z3smTXvEKRiWP+WXtLUhpzNyljx2zQR3qznneQt8dgLJTzKxoE+49ul0uorb90vTgKqJPHqX1OypRzS6J+JfPXkynxkEZOQSabrjEJAkb9B0wJJqWq/dCtO6q3cKegvEpu0kzWmTH5jxwT4/HaW3l5sDydzGuRIKPx2XnveWMX8W8EkG2Ek8zImJTYSPjcGiTSIfvdy4eLpLq7V6tGCx0rwdS2XyzQ8Om+0Zl3SmitkoXoyK9aAnwhAlpB5XilXcyU8N6ghsm4s4sdns+4PQAdBRy3KH/LOGf84s8bbHFa95Xdbz+s4sqYG1VnC1s5yMNRsazmh7iJSM3brldAdscVjDo/TJkG21530kGKAstPcEuAMehQUmhhBUdhhPpEY9E4swoV2nctJgjlD6zHr0HCVvJqxK+aMkrF3kYAjrK1tRqEWHWAc2jKNnto9jHsTxlwd5TPzDNJ6M4Qt5nl9X17/rBFYKBBDiusPgb//XIHabqeXx0yTfcgCE4nN63OwOGaQvRCIBr9VybjKMvxccCnxcXtYXsHteGd1dr7/mt2JD9yu1LNpq7nN2IV96w6huipQm1baq7LUPbKGxYAe83/sJeOVWz3qrxzaTQn3t4b8kOYQySqZlU4P1BfMX5EFVt8uLu/u0M6Ka6jVSmVumHCrjNhS4F6LlSb/QrdrMrvoOvro6qY1weIcULtTLFF5fyvX5n1imCsan3te9LE32AJc8PRIeaj/jJ5k3//f3ePle+aSd+RTtF66BFRKAnOOedzj5kunN2MQ0KazbHjJhprxfY1sXoAob9KMvgmFxOKb4k8/ErOXXj9LFBlIaKIIrR1uHuIHtIZTwX3/MXUbSNIWowyASCJB3mOO2YjaqFpmLWcdXubqAP4MCZ3b/zlrWuUxmH2P9eXatFaE4P2HZE8A00QyGAo74SZWM18Mu10WNgEnPIAi+yBZK3BR5sUxBBkYxem6CKEA2R1ZnYJEwK0NX/go1hu6ecNzPBAm1a74TQ/CZv2bo2f+BdOWnqS7jCK/FEuBeT80a0f9AN7Ivd1OUdVBJDpSqqzSdGdtaTR2RAMVspuwIVtk7YdWGFSdSz01zTlc/l89aY2Bs7RN5NaKkkqdJAzyLnGhGd4/6WbT3cxIU0bHwSFwqq+LlQFLzk9eA5zSXJnuh6JTxl/ZtQbkcFIWyyvxnwmNGY0QtJhiRuNxtnlNe5HIhQOFd0T0yNr6qETKm57xM4oPXrmwe0uszfH606/gnheMjzI9l2fDAKJagdCQ/XV580c8pLBPQxYmmIoObfzVOP8IW24pUlin2YWgiYLvnk3uWkjwI3abb6YepdLdCMsCNaljbQWbwb8VkZbNqW+gVAn0r5CCw0MuJwOib1GOpKYAeFWFLz3j8e9OARQ+ePIqfbMOtl0VPDSpF/82o6FY2onfal2IIbnlyf58Ywm+HIY91OiwQWkLgPD//i6mmx+6PUxKiWqIlMLx99Ob/iaHHE8yM5TGGoe2p6/ecP3BkaOwffY3RWJ18TlZSbh4FaDQOrk6nEt1zAJP+HYPH8dijsiyVN+U2fHkKsKMsod8aitd9zUgV1F0Cyz9sFHk8o+JHXdjtHq3IxzbNGX3JmzUD3sNrKyuwbwaD0Nkb0ME1ImsuCbffslm86004vWf1zEpDNG552EXfQ1x63aUOSM4GuSDI9EfV/L9J1mkh0gJb+Qr+HZs/lf+McQZ7pxtq2LaO2uXxpfjpZ+XfoY8odqENExB9tmNfH/NQTghj96D9BodwL0hgpUSChrgbZLceBQmcFbc8YAmVXowsGHC9WLX9DT8sebK1EwJ6tanrHVIN1XC7Z42tNqoWObsS2utwrOTIYjvjrOAMpfHz3ZFeMunD85WNlYDQR8hv+M9kzyfEAHgp47pn/q/f532UjNyR9olFN49dwVkFfaoIZxyj6a9a+y0huf1xTd2pPDa3GskOEIozjp0jkHK62NjiSuijTc9vL04XuNADegom9P2wRYy85NvZeRSDaP95RDe7ndQ6bK/1+QtkNc+/xLTScY4c/d8PHsvF3wudlLF5SRCjJ56N3pGbM7s2eZd15ksoxQDcdr7xR+2b5BwdHh1HeOwtg3Lyd5qj/oeeLNqAz0X0ExaR5p2tJa0SwUssuWOyBFPOLxOiWsJty8sKxvdOJKj+M34FHCO923vgc40xX4GRhKUJ4SPtOhdzCD5FceGQc6BTxDXdoIkI4gJ2TDiNavYogAFLFvHAlYYYQhfnxmKZpVtzf1HqTKL7D8zk6M7Cy4guJHsFtJKFQo9Pgr3sNNM2ZxYevpicM/fEvNZ+KH8Sl5xLRdCdGlxnKm/A/Rsfgc8UWrWbFW+6p/MwxkoZzwLSMMROveJ1UR/x+o7raIhhCBlguf36yMFN2VUCMTVXWpCvUzgD2xqAYcN4aAgn/JMaEOJ3i9eF9zp/lK9F5GFM9L1XRIjtFqMh6pzUAmceGrX7FrbWZq2Md25xwbgVk2+Pf3NvJ0dor1lNYfE7fB4Kl6oeJX0rDmv2iZv6m2elAKVkgHD6nQTFegTg09SgCZZFy/Z8qGl4dq+1/1QEf+5Yr5Xx8FVpTw4szTZ/7fsIqTKl8WfstucyfsgEwRo5G1l1KFrHHX4q635relvr/tDKbmHMDxGv4fhpVuhV6HApyGvWeFKlBOhpc+HEwxAlzNNX1SIE9MeuIBEq2v3X5oep8cUv63GDXOfgwXRCTtjSx/b2sC77DAIsHQBszR+HRb1n7IwJeQWpWNFmQvbzepr4XGkVTaU3s59c6TcuNYQYgKs1GAI3Kni6N64meHb9phX2msyaSqtUHRRSxiQJw+FO0pF7RlrYlwXus6B+Yh1pHivqygfriJIfxgaqIAslTujKArpSHEgoNa9VjHB93wqS0thXQwodUQn4ZjXpwdUOz3lWlS4vhOeIZb8cV3l99N+0Es+QOd2Gcm+Y2sfyMW/D1FfBY9k/bM8FUkAWNA+vtsC3YK0+s2INTwa8mjI8kNjU1wBD87oJtecU/wldgUwu5Yfeu+xEiGV1zQ9YhqntvLSbeLGJEI0fhMd7fAVUpbp09JUX3PSszTcDQXOkjf2qAH31lZ6yqmWN5eUFCRRnW+oqEfMG/6kz4jqc4j6fw0JlZ9PAG5nbx8ER/Ctp2JaDUUekqGSQ6qnjDU3TQUBYX8znhH2ZgIwMLZRgLbL/A1hfQFj9HsNWZolZ+gMbEBFWiC8SzAdsqDkC9yjVSmjpvjJV4xCUicq1PrxBhlRrTnzv4KNWZSRlu3UoDVkY1cdYFid56JoozEFRLz+W9RdFpVzcfwc0G3/fajJ/34eeH2zAr4H/xOHbYgyB3W+brkPKylJA2NBAacJ4qBxneT4dAuORFE9fCBRi3QA6N7uNk3r4IH7x0QA3K9lvSJaDtqXOlwybB3iD9RMzrqyIdnkEUKnDRG1QF3kAFBh8o2TmYBKtUR6OBFgQA29d1Hqk+3XMlbPOZLvO/VFKUMOd159vbM7FwfztX4hIAhTM4vLMnrFUUgvgrQXtS6MxVd0peedlCaOXywCTLt+wQXIVyxu812VRb4A69z1x1/Q3/yWtA31kFeiWNa/EEllan8zBf/q7Tnl58ByE3m1cropssn2m/uEv9dSeEuLh2ooDklri4qmMMzm43iW5L0t/dVtCb5HJf3bbfp3bWMjw5W3ykkjIZKnkuw1pdwyoAYt1H/nw42ZjhhOEGIndrfhoP2YMPTauuBR4488wcM8zOZ3NsTkEYHiRjZGH0f6Ldzib14qD+lnI+KScWnxizHvsq9rXewCTlsav4RedergImKc29A5UEf+sF0olFsfta89iGdmHqcAKJ4b/ALOMaqcoJJsCijfwLYL6eFJ4oOhJp8THBIBQfjTmAjpVeUD1UWGnL+L05D5dAvuMyY+2+j0YpGyjlnXWuIvzfI9t3p/t9XJPspnUtTGUKqT+EfvzJABcC2boGFZN7TLkZvAN9dHYKlG0UR2X8hqyASZbRASpPH5a0t3MnBnf1EROq3j5ZFCzZE3fTPPWM8/PuoBjpS9aQ7f7nJaauIDJab3qxio2YASvDKUKFLW6u3JPcl3oNjGnh0GxNkzPBzt401CDWx0LY7Kgef/kn8QqzWLT5kJlvAXAAJeFpqmAmATKGhB7RW864mOBoiJeLD0oaZSgFzi5EZVQ2iWxh1fWWkGBSJx6giz1WM/AcHcVL0ncYIXkj+Gmui8WTFTHJvlmTPDd4/vP1MhSh+TEoUr77BTXKY4nZnpqpjIAu4MfIjqIjPhVaInbqJKp6y1s6OCmVfjrMiBt3ocD3UUAyDuaWe6JDLZMmKxo4ELBWI9w+L5fgPXUgAfkwXeZCWV/mFR7jWi8tuY/x8dmkVaGnfI8MI4aYO+BABE6mIq6D/J6wbEec+Ao8Nfj1DJqWrwdN+M3YuAYYSTehL0AUFVDzBj/itsnAG20Can8xVaxdT4z66BaZhQWUS6TUskexTlA/pk+ZDy5wy4TN3gDY3Ca+IM9Xwv5USE9OYAus5/z1NahrxLPEYvHiAKsRQSoSY9dlYXRnTm9BC/n1ia1oxIimsxOFjtdH6MB0DxljbVayDfaAKadtE53n6tL95dwLDpXd7TpaOPuoR/03CJ/0DTOu4jc4ud0gfHLHpmVEZgbWdcdcEqxZmysm9f+pK5Syx1Vk1miFNufAuQ5/U0uoBcA3ASat2YzdLB8XZWgc5fCRm1/KpFi3rgWVWyQmrkIQZbRJ7+nsnvd4Zf9ZlygVN4sF818l+Neqt1baYVPEqjrS1U2YPJS3r4zqBnwFowgNUvJjwOoiMispxLGHo0Lvib0n871M9oddJUIVsfEqPnn5ZX0LW7HSh/dUcp+QkjcezXxx6pmmrFXJ2bfQphpDecsKJPdjn8oTSXoCHDo6p9MorneBgGa9jWNtruVp9nLhYrwFLk7VQ0Ix8LEa5tzEPEO1t0FIkd4tceTSYLQycGEzCoqs5Km381Qh88tLQa+u2CjDH7rXvY1AVOI11Bzkf3KVLOzxd19hgwY3XRiEVyNRl9OklsoYqQLZ7l2JJQKH38aM5rWINx7//kDH2CRy4JY13EFlVZCcW+z3Amcd+MiZFkT1Mx6nthMCFsa4BRYnYmqtdGxSOBXDKidjcQVQB6bEMC8+5gmrkVDkZiE5bWA6+99zpCvVKsCrHh0ruK/SMVa9DEUCFAbAheio9fsA2Nuc+Ua3AXY3/GHAPCECzAwHVK7XI5uIV7gcnt8rzDBe9w/z6cQUuDgO60/SZmPodVsXPnA2T+iAMIZ3Wir1pCrtkHiHAwUfXTaSG4qB2MmahITrHaed0TcATqs0ZtCcX/kuSCv5aAarK2mJKw75yQr0BRzYZYelicjWmXEWQvYNet7lxzmgWx7EmsuP3u2wKaSwkC+ixy1LLXz/S6bitkhF6JX3UpK8SIPjReiF8UN/IQrZOhHowCGz4u9TgOorZNj8XygFogaflQHuatXv6aHJO2LUOTXFb+Bf53n5pCHJEktlfUYr+Njg0UGUk1Qg/pY+7xyUWE8YechCFmeA1bkklBBrYIzSpn73fJwNF8zOHfwrbfgOZCD+8MbOl+MtxVdkt0P2GSWCWZIfJxtDkTk1OH1oWyy4MCyqWdvNDr7F0dq1zqSNmuWVVwqPJjvNtw8D+eCajYNx9VLObWY12xovm69Gvcu/MGSl8QD4jzU4ZDJATL61LbYtU0/6chxxmPWcy3iRHfpTuVNT+eMA8kF27Ka5UEeufnPCn6l5Z3obMoBUCYK/ejW/Qo1yrWyL5bEXLP8bBtFiTr1f6kQARhChZV50jLAU2n3fobTwI/69wJaM74hXEVZceUSN8dE2zYus4f4fzzpv4d6h8wpDYhsmpmZkGik/jbLuGN/pK9imw3oFB96F4V/pUzYtPf+MJtT4dLxZKKB9Y1UwLcbTuNJTUJH1cgzWfDGeuhe8AOdkdxq/SgS1cUftLxdJUJnnOYwLZJaD4881VBB02twgQqAyI/MwgTo9/UoEQ7UCvFrWqM8dl1YXflPgEyhacAzFH3DLdeTYU176+Mq6yU9ts/ClOvdNZ3HPAsdInDkGTh1akjatFSejSKFnFgwOZzd5EJSvs8F+9PDTH14gdY+tVoVaIZUeFJJ9NjQ0mfc26awy/u/hwE9cmDIE7x3tn1NXh+insbhbTl5eFavDrzXWtJd601LbBpugxKHCKUgxgQDYBOoi9d9zezfrcrfRfGrhl8phBuopoMNj4QQBx5cLLMUUywFwmwYDlSGw5SLnEeeDtIpE/CjGO0KajOjDh3PGSIVfPqc91gkgKhNow9ZyazcrlxTLJmjN0cuNXR//P2eP3BfyFiUqhdZecs/0NXaabJcVynetNtDJDyUGlgQc8gXVRbPHtL/+7v61TBKAgRjliFx8t8/NbBArLIld0RSyV57Xya8kJN7tMNqMUJXUD//x9jgq/7ZJ8gQV0W08tFJA75HDfDOq+paZ1e9KSbgAkx///r3SDzDSrV2EclQ4R3PEK+s0Q9xeb0Lb0cqHHCHUZP/jaO+erhwpZUM94CdqVhytzO3juL2cPwcDqb/8p+kUOqL/2Toi/w/s/6nIC4KyBamh1mnSI4FcU7NQCtyzQUczviZeCtq+ysdAQnP/z5t3v6dunNk25wqXtnzFFcPOAOoAuk/m2Wz6MExQpUF/Lg/phk0htZ4NpKppIFx2NEOUvX/rLngbPT4XvpJic+jeYG42l36Bw6caZo8H2eMm28MOOvUInPr73T8r2bUAmErtw5GEl+WQciGLxaufpWqicI2c4otsriJ1dy1G5yQfRlOPWT0trng5LPcue6qYPUkNwrCTEoceXCNMBrhx2bJ8D00uu0s+40X0+rj/Iy4RwSqkkewHmeOQkC0WLRZIfRasyNZSdZM5f93Kp7XOPBjEWZmVavJdnD52oqn/ygsq+e7dVG6V0EJYp6odkQJtep6cFRcO+PBncaocKl2ZoTRDCUqYOh5RnP+ZgfHze896B5LwNBkrVrmG7CtytIAJK/m2JFn6s8CKhNJI1KI9/ih17+5Wjxlhsxv4DwE27JrMWP8l4p5RntpJM030GMTCu4NOfw6suWVNn0km3nvAoHdC3KZ3EhpP57mprwCaKerpqXtcFO45D19hFbU/VCdQ/gv6vsreOQxYbz8Vrcj9c9i1Gr+mWdcBmosnUbbb7qCer3ALDNIL2EV6FyE+Nas0Bkv+ev/nWy0mwl0gxgC1C7ztiEyXzA0qw91FzR8k5p51uBmIvlfZNJFgYnCe6m4QFF9//CjHyfa3ldBASpFvuA4Wa9RRuZxiBdz1t/Svt+g1fKu8A5ao0VkDOEwgnO9BWe3px+6aCEPmwW1+knN8djDLwIAS3v1DuI7JPt+q9zABHYAAAA1+sA/9Ca+vQytfByYnv/RTvUMEd50adFdaNLgDECTFHOAEQ+K+Yoc1nltspeTZMh98koj61ImkQLEWuvJw/aqIuK2qtZqgOYfCYrqN79EDTc4pPSKnWhgX1cLiQ5RSMCtWoFC9xUAGLmRev/DCd7bgA/2cWaF7yEWuSpQrj5bz+UMnzzEFKdIyWgAAAAAAAAA==';
 const GAS = typeof google !== 'undefined' && google.script && google.script.run;
 const CFG_KEY = 'buvette-blfc-api';
@@ -316,12 +363,13 @@ function seed() {
     ],
     aperos: [{ id: uid(), dt: '2026-09-11T20:00', participants: ['Benoît Venisse', 'Geoffrey Schlotter', 'Jonathan Sertori', 'Kévin Kubacki', 'Mathieu Bertault', 'Mickaël Hernanz'].map(plid) }],
     achats: [{ id: uid(), dt: '2026-09-11T12:00', lignes: Object.entries(ticket).map(([n, q]) => ({ pid: pid(n), qty: q })), total: 62.14, caisse: true, comment: 'Super U Beaune-la-Rolande', source: 'ticket' }],
-    versements: [], archives: []
+    versements: [], archives: [], evenements: [], exterieurs: []
   };
 }
 function migrate(s) {
   if (s.v !== 2) return null;
-  ['products', 'players', 'inventaires', 'achats', 'versements', 'aperos', 'archives'].forEach(k => s[k] = s[k] || []);
+  ['products', 'players', 'inventaires', 'achats', 'versements', 'aperos', 'archives', 'evenements', 'exterieurs'].forEach(k => s[k] = s[k] || []);
+  s.ui = s.ui || {};
   s.products.forEach(p => { p.alias = (p.alias || []).filter(a => norm(a).length >= 3); }); // mots-clés trop courts (« 0 ») : faux positifs
   return s;
 }
@@ -375,7 +423,8 @@ function money() {
   const nature = S.versements.filter(v => v.nature || v.courses).reduce((s, v) => s + v.montant, 0); // produits ramenés + courses payées par un joueur
   const depense = S.achats.filter(a => a.caisse).reduce((s, a) => s + a.total, 0);
   const courses = S.achats.reduce((s, a) => s + a.total, 0);
-  return { verse, nature, depense, courses, caisse: S.resteN1 + verse - depense };
+  const evts = (S.evenements || []).filter(e => e.season === S.season).reduce((t, e) => t + evCalc(e).caisse, 0); // événements de la saison : avances, participation, remboursements reçus, arrondis
+  return { verse, nature, depense, courses, evts, caisse: S.resteN1 + verse - depense + evts };
 }
 function bilan() {
   const st = stats();
@@ -421,6 +470,7 @@ function payeurOptions(sel) {
   return `<option value="caisse" ${sel === 'caisse' ? 'selected' : ''}>La caisse de la buvette</option><option value="perso" ${sel === 'perso' ? 'selected' : ''}>Moi, de ma poche (hors caisse)</option>
     <optgroup label="Un joueur (compté comme un don)">${pl.map(p => `<option value="${p.id}" ${sel === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`;
 }
+const evCur = () => S.evenements.find(x => x.id === U.evId);
 const OCCASIONS = [['🎂', 'Anniversaire'], ['🍽️', 'Repas d’équipe'], ['⚽', 'Match amical'], ['🎁', 'Autre']];
 const occLabel = a => (a.occasion || 'Surplus offert') + (a.precision ? ' – ' + a.precision : '');
 const parLabel = v => v === 'invites' ? 'Invités / adversaires' : v === 'plusieurs' ? 'Plusieurs personnes' : (player(v) || {}).name || '';
@@ -514,6 +564,7 @@ function report() {
   R['Courses'] = [['Date', 'Produits', 'Total', 'Payé par', 'Commentaire']].concat([...S.achats].sort(byDt).map(a => [fd(a.dt), a.lignes.map(l => l.qty + ' ' + (prod(l.pid) || {}).name).join(', '), a.total, a.offert ? 'offert (' + occLabel(a) + ')' : payeurName(a) || (a.caisse ? 'caisse' : 'hors caisse'), a.comment || '']));
   R['Apéros'] = [['Date', 'Nb présents', 'Présents']].concat([...S.aperos].sort(byDt).map(a => [fd(a.dt), a.participants.length, a.participants.map(id => (player(id) || {}).name).join(', ')]));
   R['Versements'] = [['Date', 'Joueur', 'Montant', 'Type', 'Produit apporté', 'Qté']].concat([...S.versements].sort(byDt).map(v => [fd(v.dt), (player(v.playerId) || {}).name, v.montant, v.courses ? 'courses' : v.nature ? 'apport' : 'argent', v.nature ? (prod(v.pid) || {}).name : '', v.nature ? v.qty : '']));
+  R['Événements'] = [['Date', 'Événement', 'Lieu', 'Personnes', 'Parts', 'Total', 'Offert par la buvette', 'Arrondis cagnotte', 'Remboursements réglés', 'Participants']].concat([...(S.evenements || [])].sort((a, b) => a.date.localeCompare(b.date)).map(e => { const c = evCalc(e); return [fd(e.date + 'T12:00'), evName(e), e.lieu || '', e.gens.length, r2(c.W), c.total / 100, c.offre / 100, c.vers / 100, c.nbOk + '/' + c.tr.length, e.gens.map(g => who(g.id) + ((g.acc || []).length ? ' +' + g.acc.length : '')).join(', ')]; }));
   R['Inventaires'] = [['Date'].concat(S.products.map(p => p.name))].concat(invs().map(i => [fd(i.dt)].concat(S.products.map(p => i.counts[p.id] || 0))));
   R['Bilan joueurs'] = [['Joueur', 'Apéros', 'Donné', 'Ratio (€ par apéro)', 'Coût moyen par gars', 'Licence', 'Paiement', 'Chaussette']].concat(bilan().map(b => [b.p.name, b.nb, r2(b.donne), b.ratio == null ? '' : Math.round(b.ratio), r2(st.parGars), b.p.licence ? 'oui' : 'non', b.p.paiement ? 'oui' : 'non', b.p.chaussette ? 'oui' : 'non']));
   (S.archives || []).forEach(a => {
@@ -526,7 +577,7 @@ function report() {
 }
 
 /* ================= État de l'interface ================= */
-let screen = 'home', U = { invDate: '', apId: null, sheet: null, draft: null, inv: null, dbTab: 'joueurs', editP: null, editProd: null, newPlayer: '', io: '', scan: '' };
+let screen = 'home', U = { invDate: '', apId: null, sheet: null, draft: null, inv: null, dbTab: 'joueurs', editP: null, editProd: null, newPlayer: '', io: '', scan: '', evId: null, evTab: 'infos', todo: '', reg: null, ext: { name: '', lien: '' }, dep: { id: null, quoi: '', montant: '', payeur: '', pour: null } };
 function setPath(path, val) { const k = path.split('.'); let o = U; while (k.length > 1) o = o[k.shift()]; o[k[0]] = val; }
 function go(s) { screen = s; render(); window.scrollTo(0, 0); }
 function currentApero() {
@@ -562,7 +613,8 @@ V.home = () => {
     <button class="mbtn" data-a="openCourses"><b>${ic('🛒', 'mi')}Courses</b><span>Scanner un ticket ou saisir un achat</span></button>
     <button class="mbtn" data-a="openInv"><b>${ic('📋', 'mi')}Inventaire</b><span>Compter ce qui reste</span></button>
     <button class="mbtn" data-a="go" data-s="bilan"><b>${ic('📊', 'mi')}Bilan</b><span>Ratio par joueur, conso</span></button>
-    <button class="mbtn" data-a="go" data-s="base"><b>${ic('⚙️', 'mi')}Réglages</b><span>Joueurs, produits, saison</span></button>
+    <button class="mbtn" data-a="go" data-s="events"><b>${ic('🎉', 'mi')}Événements</b><span>Raclette, barbecue… qui doit quoi</span></button>
+    <button class="mbtn wide" data-a="go" data-s="base"><b>${ic('⚙️', 'mi')}Réglages</b><span>Joueurs, produits, saison</span></button>
   </div>
   <p class="ver">Buvette BLFC · version ${APP_VERSION}</p>`;
 };
@@ -798,6 +850,94 @@ V.surplus = () => {
   </div>`;
 };
 
+V.events = () => {
+  const today = sessionDate(), l = [...(S.evenements || [])];
+  const up = l.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)), past = l.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  const item = e => { const c = evCalc(e), n = c.tr.length;
+    return `<button class="ev" data-a="evOpen" data-id="${e.id}"><div class="evi">${evIcon(e)}</div><div class="grow"><div class="name">${esc(evName(e))}</div><div class="muted">${fday(e.date + 'T12:00')}${e.lieu ? ' · ' + esc(e.lieu) : ''}</div>
+      <div class="mini"><span>${e.gens.length} inscrit${e.gens.length > 1 ? 's' : ''} · ${fparts(c.W)}</span>${c.total ? `<span>${eurc(c.total)}</span>` : ''}${n && c.nbOk === n ? '<span class="okc">✓ tout réglé</span>' : ''}</div>
+      ${n && c.nbOk < n ? `<div class="bar"><i style="width:${Math.round(c.nbOk / n * 100)}%"></i></div><div class="muted" style="font-size:.8rem">${c.nbOk} remboursement${c.nbOk > 1 ? 's' : ''} sur ${n} réglé${c.nbOk > 1 ? 's' : ''}</div>` : ''}</div></button>`; };
+  return topbar('Événements', 'Pense-bête et comptes entre nous') + `
+  <button class="btn red wide" data-a="evNew">＋ Nouvel événement</button>
+  <div class="group" style="margin-top:16px">À venir</div>${up.map(item).join('') || '<div class="empty">Aucun événement prévu.</div>'}
+  ${past.length ? `<div class="group">Historique</div>${past.map(item).join('')}` : ''}
+  <p class="muted">Les événements sont à part : ils ne changent ni le stock ni les ratios. La caisse ne bouge que si la buvette avance, offre ou reçoit les arrondis.</p>`;
+};
+V.event = () => {
+  const e = S.evenements.find(x => x.id === U.evId); if (!e) { screen = 'events'; return V.events(); }
+  const c = evCalc(e), tab = U.evTab || 'infos';
+  const tabs = [['infos', 'Infos'], ['gens', 'Qui vient'], ['dep', 'Dépenses'], ['comptes', 'Comptes']];
+  let body = '';
+  if (tab === 'infos') body = `<div class="card">
+      <div class="lbl">Type</div>
+      <div class="occ">${EV_TYPES.map(([i, t]) => `<button class="${e.type === t ? 'on' : ''}" data-a="evType" data-v="${t}">${i} ${t}</button>`).join('')}</div>
+      <label class="f">Nom<input data-ev="nom" value="${esc(e.nom)}" placeholder="${esc(e.type)} de mi-saison…"></label>
+      <div class="two"><label class="f">Date<input type="date" data-ev="date" value="${e.date}"></label><label class="f">Heure<input type="time" data-ev="heure" value="${esc(e.heure)}"></label></div>
+      <label class="f">Lieu<input data-ev="lieu" value="${esc(e.lieu)}" placeholder="Chez…, au stade…"></label></div>
+    <div class="card"><div class="h3">📝 Pense-bête</div>
+      ${e.todo.map(t => `<div class="chk ${t.ok ? 'on' : ''}"><button class="box" data-a="evTodo" data-id="${t.id}" aria-label="Cocher">${t.ok ? '✓' : ''}</button><div class="grow">${esc(t.t)}</div>${armBtn('evTodoDel', t.id, '🗑', 'btn small ghost')}</div>`).join('') || '<div class="muted">Rien pour l’instant.</div>'}
+      <div style="display:flex;gap:8px;margin-top:10px"><input class="grow" style="padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--soft)" data-f="todo" value="${esc(U.todo)}" placeholder="Appareils à raclette…" enterkeyhint="done"><button class="btn" data-a="evTodoAdd">Ajouter</button></div></div>
+    ${armBtn('evDel', e.id, 'Supprimer cet événement', 'btn danger wide')}`;
+  else if (tab === 'gens') {
+    const f = freq(), inIds = e.gens.map(g => g.id), nAcc = e.gens.reduce((t, g) => t + (g.acc || []).length, 0);
+    const row = g => { const a = g.acc || [], n = a.length, kids = a.filter(x => x.e).length, x = ext(g.id);
+      return `<div class="line"><button class="ck on" data-a="evGens" data-id="${g.id}" aria-label="Retirer">✓</button><div class="grow"><div class="name">${esc(who(g.id))}${x ? '<span class="ext">extérieur</span>' : ''}</div>${x && x.lien ? `<div class="muted" style="font-size:.8rem">${esc(x.lien)}</div>` : ''}${kids ? `<div class="muted" style="font-size:.8rem">dont ${kids} enfant${kids > 1 ? 's' : ''} · ${fparts(evW(g))}</div>` : ''}</div>
+        <div class="plus ${n ? '' : 'zero'}"><button data-a="evAcc" data-id="${g.id}" data-d="-1" aria-label="Moins">−</button><b>${n ? '+' + n : 'seul'}</b><button data-a="evAcc" data-id="${g.id}" data-d="1" aria-label="Plus">+</button></div></div>
+        ${n ? `<div class="accs">${a.map((x, i) => `<div class="r"><b>+${i + 1}</b><button class="pill ${x.e ? '' : 'on'}" data-a="evKid" data-id="${g.id}" data-i="${i}" data-v="0">Adulte</button><button class="pill ${x.e ? 'on' : ''}" data-a="evKid" data-id="${g.id}" data-i="${i}" data-v="1">Enfant</button></div>
+          ${x.e ? `<div class="r" style="padding-left:30px">${KID_MODES.map(([v, l]) => `<button class="pill ${x.m === v ? 'on' : ''}" data-a="evKidMode" data-id="${g.id}" data-i="${i}" data-v="${v}">${l}</button>`).join('')}${x.m === 'fixe' ? `<input inputmode="decimal" data-evkid="${g.id}|${i}" value="${esc(x.f)}" placeholder="€">` : ''}</div>` : ''}`).join('')}</div>` : ''}`; };
+    const others = S.players.filter(p => p.actif && !inIds.includes(p.id)).sort((a, b) => (f[b.id] || 0) - (f[a.id] || 0) || a.name.localeCompare(b.name, 'fr'));
+    const exts = (S.exterieurs || []).filter(x => !inIds.includes(x.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    const add = (id, sub) => `<div class="line off"><button class="ck" data-a="evGens" data-id="${id}" aria-label="Ajouter">＋</button><div class="grow" data-a="evGens" data-id="${id}" style="cursor:pointer"><div class="name">${esc(who(id))}${sub ? '<span class="ext">extérieur</span>' : ''}</div></div></div>`;
+    body = `<div class="total"><span>${e.gens.length} personne${e.gens.length > 1 ? 's' : ''}${nAcc ? ' + ' + nAcc + ' accompagnant' + (nAcc > 1 ? 's' : '') : ''}</span><b>${fparts(c.W)}</b></div>
+    <div class="card">${e.gens.map(row).join('') || '<div class="empty">Coche les joueurs qui viennent.</div>'}</div>
+    <p class="muted" style="margin-top:-4px">Un accompagnant adulte paie une part entière. Pour un enfant : rien, ¼, ½, ¾ de part ou un montant fixe. Ce qu’il ne paie pas est réparti sur les autres.</p>
+    <div class="group">Joueurs</div><div class="card">${others.map(p => add(p.id)).join('') || '<div class="muted">Tous les joueurs actifs sont inscrits.</div>'}</div>
+    ${exts.length ? `<div class="group">Extérieurs déjà venus</div><div class="card">${exts.map(x => add(x.id, 1)).join('')}</div>` : ''}
+    <div class="card soft"><div class="h3">➕ Quelqu’un d’extérieur</div>
+      <div class="two"><label class="f">Prénom Nom<input data-f="ext.name" value="${esc(U.ext.name)}" placeholder="Lucas Martin"></label><label class="f">Lien (facultatif)<input data-f="ext.lien" value="${esc(U.ext.lien)}" placeholder="ami de Mathieu"></label></div>
+      <button class="btn wide" data-a="evAddExt">Ajouter à l’événement</button>
+      <div class="muted" style="font-size:.82rem;margin-top:6px">Son profil est gardé pour les prochains événements. Il n’apparaît pas dans l’apéro.</div></div>`;
+  } else if (tab === 'dep') {
+    const d = U.dep, sel = id => d.payeur === id ? 'selected' : '';
+    const payers = [...e.gens.map(g => g.id)];
+    const rest = S.players.filter(p => p.actif && !payers.includes(p.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    body = `<div class="card">${e.dep.map(x => `<div class="line" data-a="evDepEdit" data-id="${x.id}" style="cursor:pointer"><div class="av ${x.payeur === 'caisse' ? 'cb' : ''}">${x.payeur === 'caisse' ? '🍻' : esc(who(x.payeur)[0] || '?')}</div><div class="grow"><div class="name">${esc(x.quoi || 'Dépense')}</div><div class="muted" style="font-size:.8rem">payé par ${esc(who(x.payeur))}${x.pour && x.pour.length ? ' · partagé entre ' + x.pour.length : ''}</div></div><span class="num">${eur(num(x.montant))}</span><span class="link">✏️</span></div>`).join('') || '<div class="empty">Aucune dépense pour l’instant.</div>'}</div>
+    <div class="total"><span>Total · ${fparts(c.W)}</span><b>${eurc(c.total)}</b></div>
+    ${c.W ? `<div class="total part"><span>La part${e.dep.some(x => x.pour && x.pour.length) ? ' (dépenses communes)' : ''}</span><b>${eurc(c.unit)}</b></div>` : ''}
+    <div class="bvt"><b>🍻 La buvette participe ?</b><div class="muted" style="font-size:.82rem;margin:2px 0 6px">Somme offerte par la caisse : retirée du total à partager, sortie de la caisse. Personne ne la rembourse.</div>
+      <label class="f" style="margin:0">Montant offert (€)<input inputmode="decimal" data-evoffre="1" value="${e.offre ? String(e.offre).replace('.', ',') : ''}" placeholder="0"></label></div>
+    <div class="card soft" id="depform"><div class="h3">${d.id ? '✏️ Modifier la dépense' : '＋ Ajouter une dépense'}</div>
+      <div class="two"><label class="f">Quoi<input data-f="dep.quoi" value="${esc(d.quoi)}" placeholder="Fromage…"></label><label class="f">Montant (€)<input inputmode="decimal" data-f="dep.montant" value="${esc(d.montant)}" placeholder="0,00"></label></div>
+      <label class="f">Payé par<select data-f="dep.payeur"><option value="">—</option>${payers.length ? `<optgroup label="Participants">${payers.map(id => `<option value="${id}" ${sel(id)}>${esc(who(id))}</option>`).join('')}</optgroup>` : ''}<option value="caisse" ${sel('caisse')}>🍻 Caisse de la buvette (avance)</option>${rest.length ? `<optgroup label="Autres joueurs">${rest.map(p => `<option value="${p.id}" ${sel(p.id)}>${esc(p.name)}</option>`).join('')}</optgroup>` : ''}</select></label>
+      <div class="lbl">Partagé entre</div>
+      <div class="occ"><button class="${d.pour ? '' : 'on'}" data-a="evDepAll">Tout le monde</button><button class="${d.pour ? 'on' : ''}" data-a="evDepSome">Certains seulement…</button></div>
+      ${d.pour ? `<div class="occ">${e.gens.map(g => `<button class="${d.pour.includes(g.id) ? 'on' : ''}" data-a="evDepPour" data-id="${g.id}">${esc(who(g.id))}</button>`).join('')}</div>` : ''}
+      <button class="btn red wide" data-a="evDepSave">${d.id ? 'Enregistrer' : 'Ajouter'}</button>
+      ${d.id ? `<div class="btns" style="margin-top:8px"><button class="btn ghost" data-a="evDepCancel">Annuler</button>${armBtn('evDepDel', d.id, 'Supprimer', 'btn danger')}</div>` : ''}</div>`;
+  } else {
+    const tr = c.tr, creds = [...new Set(tr.filter(t => t.from !== 'caisse').map(t => t.to))], one = creds.length === 1;
+    const people = [...new Set([...e.gens.map(g => g.id), ...Object.keys(c.paid), ...(c.offre ? ['caisse'] : [])])];
+    const solde = id => { const b = c.bal[id] || 0, g = e.gens.find(x => x.id === id), p = c.paid[id] || 0;
+      const sub = [p ? 'a payé ' + eurc(p) : '', id === 'caisse' && c.offre ? 'offre ' + eurc(c.offre) : '', g ? 'sa part ' + eurc(c.share[id]) + (evW(g) !== 1 ? ' (' + fparts(evW(g)) + ')' : '') : ''].filter(Boolean).join(' · ');
+      return `<div class="line"><div class="grow"><div class="name">${esc(who(id))}</div><div class="muted" style="font-size:.8rem">${sub}</div></div><span class="${b > 0 ? 'pos' : b < 0 ? 'neg' : 'muted'}">${b > 0 ? '+' : b < 0 ? '−' : ''}${eurc(Math.abs(b))}</span></div>`; };
+    const trl = t => `<div class="line"><div class="grow"><div class="name">${esc(one && t.from !== 'caisse' ? who(t.from) : who(t.from) + ' → ' + who(t.to))}</div><div class="muted" style="font-size:.8rem">doit ${eurc(t.due)}${t.recu ? ' · a donné <b>' + eurc(t.recu) + '</b>' : ''}${t.trop ? ' · <b style="color:var(--red)">' + eurc(t.trop) + ' à lui rendre</b> (montants changés)' : ''}</div></div>
+      ${t.extra ? `<span class="pig">+${eurc(t.extra)}${t.pot ? ' 🐷' : ''}</span>` : ''}<button class="tgl ${t.done ? 'on' : t.part ? 'part' : ''}" data-a="regOpen" data-k="${t.key}">${t.done ? '✓ Réglé' : t.part ? 'reste ' + eurc(t.due - (t.recu - t.extra)) : 'Réglé ?'}</button></div>`;
+    body = !c.total ? '<div class="empty">Ajoute les dépenses pour voir qui doit quoi.</div>' : `
+    <div class="card"><div class="h3">Le solde de chacun</div>${people.map(solde).join('')}</div>
+    ${tr.length ? `<div class="h2row"><h2>${one ? 'À rembourser à ' + esc(evShort(e)(creds[0])) : 'Remboursements'}</h2><button class="wa" data-a="evWa">${WA_ICON}WhatsApp</button></div>
+    <div class="muted" style="margin:-4px 2px 8px;font-size:.84rem">Le moins de virements possible · ${c.nbOk} sur ${tr.length} réglé${c.nbOk > 1 ? 's' : ''}</div>
+    <div class="card">${tr.map(trl).join('')}</div>` : '<div class="card"><div class="muted">Personne ne doit rien à personne. 👌</div></div>'}
+    ${c.extra ? `<div class="pigbox"><div class="h3">🐷 Arrondis pour la cagnotte</div>
+      <div class="line"><div class="grow">Surplus donné en plus</div><b>${eurc(c.extra)}</b></div>
+      <div class="line"><div class="grow"><b>Versé dans la caisse de la buvette</b><div class="muted" style="font-size:.8rem">arrondi à l’euro du dessous</div></div><b class="pos">${eurc(c.vers)}</b></div>
+      ${c.extra - c.vers ? `<div class="line"><div class="grow">Restent chez celui qui a reçu</div><b>${eurc(c.extra - c.vers)}</b></div>` : ''}</div>` : ''}
+    <button class="giftbtn" data-a="evSurplus">${evIcon(e)} Il reste à manger, à boire ?<small>Noter le reste en surplus offert ›</small></button>
+    <details><summary>Voir le message WhatsApp</summary><pre class="msg">${esc(evMsg(e))}</pre><button class="btn ghost wide" data-a="evCopy">Copier le message</button></details>`;
+  }
+  return topbar(esc(evName(e)), fday(e.date + 'T12:00') + ' · ' + fparts(c.W) + (c.total ? ' · ' + eurc(c.total) : ''), 'events', 'Événements') + `
+  <div class="tabs">${tabs.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-a="evTab" data-v="${k}">${l}</button>`).join('')}</div>${body}`;
+};
+
 V.bilan = () => {
   const st = stats(), m = money();
   const b = bilan().filter(x => x.p.actif || x.nb || x.donne).sort((x, y) => (x.ratio ?? 1e9) - (y.ratio ?? 1e9) || y.nb - x.nb);
@@ -825,7 +965,9 @@ V.base = () => {
   const t = U.dbTab;
   let body = '';
   if (t === 'joueurs') {
-    body = `<div class="card"><div style="display:flex;gap:8px"><input class="grow" style="padding:11px;border:1px solid var(--rule);border-radius:10px;background:var(--soft)" placeholder="Prénom Nom" data-f="newPlayer" value="${esc(U.newPlayer)}"><button class="btn" data-a="addPlayer">Ajouter</button></div></div>
+    body = `<div class="card"><div class="h3">🙋 C’est moi</div><div class="two"><label class="f">Je suis<select data-moi="moi"><option value="">—</option>${S.players.filter(p => p.actif || p.id === moi()).sort((a, b) => a.name.localeCompare(b.name, 'fr')).map(p => `<option value="${p.id}" ${moi() === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+      <label class="f">Pour me rembourser<input data-moi="payInfo" value="${esc(payInfo())}"></label></div><div class="muted" style="font-size:.82rem">Ajouté au message WhatsApp d’un événement quand c’est toi qu’il faut rembourser.</div></div>
+    <div class="card"><div style="display:flex;gap:8px"><input class="grow" style="padding:11px;border:1px solid var(--rule);border-radius:10px;background:var(--soft)" placeholder="Prénom Nom" data-f="newPlayer" value="${esc(U.newPlayer)}"><button class="btn" data-a="addPlayer">Ajouter</button></div></div>
     ${(() => { const row = p => `
       <div class="line ${p.actif ? '' : 'off'}"><div class="grow" data-a="viewPlayer" data-id="${p.id}" style="cursor:pointer"><div class="name">${esc(p.name)} <span class="link">›</span></div><div class="muted">${['licence', 'paiement', 'chaussette'].filter(k => p[k]).map(k => ({ licence: 'licence', paiement: 'payé', chaussette: 'chaussettes' }[k])).join(', ') || 'rien de validé'}</div></div><button class="tgl ${p.actif ? 'on' : ''}" data-a="togActif" data-id="${p.id}" aria-pressed="${p.actif}">${p.actif ? 'Actif' : 'Inactif'}</button></div>`; const az = (a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
       const act = S.players.filter(p => p.actif).sort(az), ina = S.players.filter(p => !p.actif).sort(az);
@@ -904,10 +1046,120 @@ function renderSheet() {
   panel.scrollTop = top;
 }
 
+/* ================= Événements (V10) : comptes façon Tricount ================= */
+const EV_TYPES = [['🧀', 'Raclette'], ['🍖', 'Barbecue'], ['🍽️', 'Repas'], ['🎳', 'Sortie'], ['✨', 'Autre']];
+const evIcon = e => (EV_TYPES.find(t => t[0] && t[1] === e.type) || EV_TYPES[4])[0];
+const evName = e => e.nom || e.type || 'Événement';
+const KID_MODES = [['0', 'Rien'], ['0.25', '¼ part'], ['0.5', '½ part'], ['0.75', '¾ part'], ['fixe', 'Montant fixe']];
+const ext = id => (S.exterieurs || []).find(x => x.id === id);
+const who = id => id === 'caisse' ? 'Caisse de la buvette' : ((player(id) || ext(id) || {}).name || '?');
+const moi = () => (S.ui && S.ui.moi) || '';
+const payInfo = () => (S.ui && S.ui.payInfo != null ? S.ui.payInfo : 'Wero ou espèces sur place');
+const cents = v => Math.round(num(v) * 100);
+const fparts = w => (Math.round(w * 100) / 100).toLocaleString('fr-FR') + ' part' + (w > 1 ? 's' : '');
+const evW = g => 1 + (g.acc || []).reduce((t, a) => t + (!a.e ? 1 : a.m === 'fixe' ? 0 : +a.m || 0), 0);
+const evFixe = g => (g.acc || []).reduce((t, a) => t + (a.e && a.m === 'fixe' ? cents(a.f) : 0), 0);
+const evKids = e => e.gens.reduce((t, g) => t + (g.acc || []).filter(a => a.e).length, 0);
+function newEvent() { return { id: uid(), season: S.season, type: 'Raclette', nom: '', date: sessionDate(), heure: '', lieu: '', todo: [], gens: [], dep: [], offre: 0, reg: {} }; }
+function evCalc(e) {
+  const ids = e.gens.map(g => g.id), W = e.gens.reduce((t, g) => t + evW(g), 0);
+  const total = e.dep.reduce((t, d) => t + cents(d.montant), 0);
+  const offre = Math.min(cents(e.offre), total);
+  const raw = {}; ids.forEach(id => raw[id] = 0);
+  const F = e.gens.reduce((t, g) => t + evFixe(g), 0);
+  let all = 0;
+  e.dep.forEach(d => {
+    const pour = d.pour && d.pour.filter(id => ids.includes(id));
+    if (!pour || !pour.length) { all += cents(d.montant); return; }
+    const gs = e.gens.filter(g => pour.includes(g.id)), w = gs.reduce((t, g) => t + evW(g), 0);
+    gs.forEach(g => raw[g.id] += w ? cents(d.montant) * evW(g) / w : 0);
+  });
+  const net = Math.max(0, all - offre - F);
+  e.gens.forEach(g => raw[g.id] += (W ? net * evW(g) / W : 0) + evFixe(g));
+  // centimes : la somme des parts tombe pile sur le total (méthode du plus fort reste)
+  const share = {}; let sum = 0;
+  ids.forEach(id => { share[id] = Math.floor(raw[id] + 1e-9); sum += share[id]; });
+  const target = Math.round(ids.reduce((t, id) => t + raw[id], 0));
+  ids.slice().sort((a, b) => (raw[b] - Math.floor(raw[b] + 1e-9)) - (raw[a] - Math.floor(raw[a] + 1e-9))).slice(0, Math.max(0, target - sum)).forEach(id => share[id]++);
+  const paid = {}; e.dep.forEach(d => { if (d.payeur) paid[d.payeur] = (paid[d.payeur] || 0) + cents(d.montant); });
+  const bal = {}; ids.forEach(id => bal[id] = -share[id]);
+  Object.entries(paid).forEach(([id, c]) => bal[id] = (bal[id] || 0) + c);
+  if (offre) bal.caisse = (bal.caisse || 0) - offre;
+  // le moins de virements possible : le plus gros débiteur rembourse le plus gros créancier
+  const cr = Object.entries(bal).filter(([, v]) => v > 0).map(([id, v]) => ({ id, v })).sort((a, b) => b.v - a.v);
+  const db = Object.entries(bal).filter(([, v]) => v < 0).map(([id, v]) => ({ id, v: -v })).sort((a, b) => b.v - a.v);
+  const tr = [];
+  db.forEach(d => { while (d.v > 0) { const c = cr.find(x => x.v > 0); if (!c) break; const m = Math.min(c.v, d.v); tr.push({ from: d.id, to: c.id, due: m, key: d.id + '>' + c.id }); c.v -= m; d.v -= m; } });
+  let extra = 0, recuCaisse = 0, nbOk = 0;
+  tr.forEach(t => {
+    // le surplus (arrondi) est figé au moment du règlement : si les montants changent ensuite, il ne bouge pas
+    const r = e.reg[t.key]; t.recu = r ? cents(r.recu) : 0; t.pot = r ? r.pot !== false : true;
+    t.extra = r ? Math.max(0, t.recu - (r.due != null ? cents(r.due) : t.due)) : 0;
+    const net = t.recu - t.extra; t.done = !!r && net >= t.due; t.part = !!r && !t.done; t.trop = t.done ? net - t.due : 0;
+    if (t.done) nbOk++;
+    if (r && t.pot) extra += t.extra;
+    if (r && t.to === 'caisse') recuCaisse += Math.min(t.recu, t.due);
+  });
+  const vers = Math.floor(extra / 100) * 100;
+  const caisse = (-(paid.caisse || 0) - offre + recuCaisse + vers) / 100;
+  return { ids, W, total, offre, unit: W ? net / W : 0, share, paid, bal, tr, extra, vers, nbOk, caisse };
+}
+function evShort(e) { // prénoms, ou nom complet si deux prénoms identiques
+  const ids = [...new Set([...e.gens.map(g => g.id), ...e.dep.map(d => d.payeur).filter(Boolean)])], first = id => who(id).split(' ')[0];
+  const cnt = {}; ids.forEach(id => cnt[first(id)] = (cnt[first(id)] || 0) + 1);
+  return id => id === 'caisse' ? 'la caisse de la buvette' : cnt[first(id)] > 1 ? who(id) : first(id);
+}
+const eurc = c => eur(c / 100);
+function evMsg(e) {
+  const c = evCalc(e), sn = evShort(e), L = [];
+  L.push(evIcon(e) + ' *' + evName(e) + '* – ' + fday(e.date + 'T12:00').replace(/\/\d{4}$/, '') + (e.heure ? ' à ' + e.heure : ''));
+  L.push(fparts(c.W) + ' · ' + eurc(c.total) + (c.W && !e.dep.some(d => d.pour && d.pour.length) ? ' · *' + eurc(c.unit) + ' la part*' : ''));
+  if (c.offre) L.push('🍻 _dont ' + eur0(c.offre / 100) + ' offerts par la buvette_');
+  const kids = e.gens.flatMap(g => (g.acc || []).filter(a => a.e));
+  if (kids.length) L.push('👶 _' + (kids.every(a => a.m === '0') ? 'Les enfants ne paient pas' : 'Tarif réduit pour les enfants') + '_');
+  const tr = c.tr.filter(t => t.from !== 'caisse'), creds = [...new Set(tr.map(t => t.to))];
+  if (tr.length) {
+    L.push('');
+    const line = (t, lab) => {
+      const w = (e.gens.find(g => g.id === t.from) || null), parts = w && evW(w) !== 1 ? ' (' + fparts(evW(w)) + ')' : '';
+      if (t.done) return '• ~' + lab + ' : ' + eurc(t.due) + '~ ✅';
+      if (t.part) return '• ' + lab + ' : *reste ' + eurc(t.due - (t.recu - t.extra)) + '*';
+      return '• ' + lab + ' : *' + eurc(t.due) + '*' + parts;
+    };
+    if (creds.length === 1) { L.push('💸 *À rembourser à ' + sn(creds[0]) + ' :*'); tr.forEach(t => L.push(line(t, sn(t.from)))); }
+    else { L.push('💸 *Qui rembourse qui :*'); tr.forEach(t => L.push(line(t, sn(t.from) + ' → ' + sn(t.to)))); }
+    if (moi() && creds.includes(moi()) && payInfo().trim()) { L.push(''); L.push('💳 *Pour me rembourser :* ' + payInfo().trim()); }
+  }
+  L.push(''); L.push('_Merci à tous, c’était top !_ 🙌');
+  if (tr.length) L.push('_Si vous arrondissez au-dessus, la différence reste dans la cagnotte de la buvette_ 🐷');
+  return L.join('\n');
+}
+function renderReg() {
+  const r = U.reg, box = document.getElementById('regov'); box.classList.toggle('open', !!r);
+  if (!r) return;
+  const e = S.evenements.find(x => x.id === r.ev), c = evCalc(e), t = c.tr.find(x => x.key === r.key);
+  if (!t) { U.reg = null; box.classList.remove('open'); return; }
+  const recu = cents(r.recu), diff = recu - t.due;
+  const opts = [...new Set([t.due, Math.ceil(t.due / 100) * 100, Math.ceil((t.due + 1) / 500) * 500])];
+  const otherExtra = c.tr.filter(x => x.key !== t.key && x.pot && e.reg[x.key]).reduce((s, x) => s + x.extra, 0);
+  const tot = otherExtra + (r.pot && diff > 0 ? diff : 0), vers = Math.floor(tot / 100) * 100;
+  document.getElementById('regpanel').innerHTML = `<h3>${esc(who(t.from))} → ${esc(who(t.to))}</h3>
+    <div class="total"><span>Doit</span><b>${eurc(t.due)}</b></div>
+    <div class="lbl">A donné</div>
+    <div class="occ">${opts.map(o => `<button class="${!r.autre && recu === o ? 'on' : ''}" data-a="regAmt" data-v="${o}">${eurc(o)}</button>`).join('')}<button class="${r.autre ? 'on' : ''}" data-a="regAutre">Autre…</button></div>
+    ${r.autre ? `<label class="f">Montant reçu (€)<input inputmode="decimal" data-f="reg.recu" value="${esc(r.recu)}" placeholder="0,00"></label>` : ''}
+    <div id="regdiff">${regDiff(diff)}</div>
+    ${diff > 0 ? `<button class="sw" data-a="regPot"><span class="knob ${r.pot ? 'on' : ''}"></span><span><b>Mettre le surplus dans la cagnotte</b><br><span class="muted">Sinon, il reste chez ${t.to === moi() ? 'toi' : esc(who(t.to))}.</span></span></button>
+    <div class="info">🐷 La cagnotte ne reçoit que des euros ronds : ${eurc(tot)} de surplus en tout sur l’événement → <b>${eurc(vers)} dans la caisse</b>${tot - vers ? ', ' + eurc(tot - vers) + ' restent chez ' + (t.to === moi() ? 'toi' : esc(who(t.to))) : ''}.</div>` : ''}
+    <button class="btn red wide" style="margin-top:12px" data-a="regSave">Valider le règlement</button>
+    ${e.reg[t.key] ? `<button class="btn ghost wide" style="margin-top:8px" data-a="regUndo">Pas encore réglé</button>` : `<button class="btn ghost wide" style="margin-top:8px" data-a="regClose">Annuler</button>`}`;
+}
+const regDiff = d => d > 0 ? `<div class="total part"><span>Surplus</span><b>+${eurc(d)}</b></div>` : d < 0 ? `<div class="total" style="background:var(--redbg);color:var(--red)"><span>Reste à régler</span><b>${eurc(-d)}</b></div>` : '';
+
 function render() {
   if (!S) return;
   document.getElementById('app').innerHTML = V[screen]();
-  renderSheet(); renderNp();
+  renderSheet(); renderNp(); renderReg();
 }
 
 /* ================= Scan de ticket ================= */
@@ -1341,6 +1593,56 @@ const A = {
   pOrder: () => { U.pRecent = !U.pRecent; render(); },
   delV: d => { S.versements = S.versements.filter(v => v.id !== d.id); commit('Don supprimé'); },
   stp: d => { const k = d.p.split('.'); let o = U; while (k.length > 1) o = o[k.shift()]; const cur = num(o[k[0]]); o[k[0]] = Math.max(0, cur + +d.d); d.p.startsWith('sheet') ? renderSheet() : render(); },
+  evNew: () => { const e = newEvent(); S.evenements.push(e); U.evId = e.id; U.evTab = 'infos'; U.dep = { id: null, quoi: '', montant: '', payeur: moi(), pour: null }; U.ext = { name: '', lien: '' }; screen = 'event'; commit('Événement créé'); window.scrollTo(0, 0); },
+  evOpen: d => { U.evId = d.id; U.evTab = U.evTab && U.evLast === d.id ? U.evTab : 'infos'; U.evLast = d.id; U.dep = { id: null, quoi: '', montant: '', payeur: moi(), pour: null }; U.ext = { name: '', lien: '' }; go('event'); },
+  evTab: d => { U.evTab = d.v; render(); window.scrollTo(0, 0); },
+  evType: d => { evCur().type = d.v; commit(); },
+  evDel: d => { S.evenements = S.evenements.filter(e => e.id !== d.id); screen = 'events'; commit('Événement supprimé'); },
+  evTodo: d => { const t = evCur().todo.find(x => x.id === d.id); t.ok = !t.ok; commit(); },
+  evTodoAdd: () => { const t = (U.todo || '').trim(); if (!t) return toast('Écris d’abord la ligne'); evCur().todo.push({ id: uid(), t, ok: false }); U.todo = ''; commit(); },
+  evTodoDel: d => { const e = evCur(); e.todo = e.todo.filter(x => x.id !== d.id); commit(); },
+  evGens: d => { const e = evCur(), i = e.gens.findIndex(g => g.id === d.id);
+    if (i >= 0) { e.gens.splice(i, 1); e.dep.forEach(x => { if (x.pour) x.pour = x.pour.filter(id => id !== d.id); }); } else e.gens.push({ id: d.id, acc: [] });
+    commit(); },
+  evAcc: d => { const g = evCur().gens.find(x => x.id === d.id); g.acc = g.acc || []; if (+d.d > 0) g.acc.push({ e: false, m: '0.5', f: '' }); else g.acc.pop(); commit(); },
+  evKid: d => { const a = evCur().gens.find(x => x.id === d.id).acc[+d.i]; a.e = d.v === '1'; commit(); },
+  evKidMode: d => { const a = evCur().gens.find(x => x.id === d.id).acc[+d.i]; a.m = d.v; commit(); },
+  evAddExt: () => {
+    const name = (U.ext.name || '').trim(); if (!name) return toast('Indique le nom de la personne');
+    const pl = S.players.find(p => norm(p.name) === norm(name));
+    let x = pl || S.exterieurs.find(p => norm(p.name) === norm(name));
+    if (!x) { x = { id: uid(), name, lien: (U.ext.lien || '').trim() }; S.exterieurs.push(x); } else if (!pl && U.ext.lien) x.lien = U.ext.lien.trim();
+    const e = evCur(); if (!e.gens.some(g => g.id === x.id)) e.gens.push({ id: x.id, acc: [] });
+    U.ext = { name: '', lien: '' }; commit(name + ' ajouté' + (pl ? ' (déjà dans les joueurs)' : ''));
+  },
+  evDepEdit: d => { const x = evCur().dep.find(y => y.id === d.id); U.dep = { id: x.id, quoi: x.quoi, montant: String(x.montant).replace('.', ','), payeur: x.payeur, pour: x.pour ? [...x.pour] : null }; render(); const f = document.getElementById('depform'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+  evDepCancel: () => { U.dep = { id: null, quoi: '', montant: '', payeur: moi(), pour: null }; render(); },
+  evDepAll: () => { U.dep.pour = null; render(); },
+  evDepSome: () => { U.dep.pour = U.dep.pour || evCur().gens.map(g => g.id); render(); },
+  evDepPour: d => { const p = U.dep.pour, i = p.indexOf(d.id); i >= 0 ? p.splice(i, 1) : p.push(d.id); render(); },
+  evDepSave: () => {
+    const d = U.dep, m = r2(num(d.montant)), e = evCur();
+    if (!(m > 0)) return toast('Indique le montant'); if (!d.payeur) return toast('Indique qui a payé');
+    if (d.pour && !d.pour.length) return toast('Choisis au moins une personne');
+    const x = { id: d.id || uid(), quoi: (d.quoi || '').trim(), montant: m, payeur: d.payeur, pour: d.pour && d.pour.length < e.gens.length ? [...d.pour] : null };
+    const i = e.dep.findIndex(y => y.id === x.id); i >= 0 ? e.dep[i] = x : e.dep.push(x);
+    U.dep = { id: null, quoi: '', montant: '', payeur: d.payeur, pour: null }; commit(i >= 0 ? 'Dépense modifiée' : 'Dépense ajoutée');
+  },
+  evDepDel: d => { const e = evCur(); e.dep = e.dep.filter(x => x.id !== d.id); U.dep = { id: null, quoi: '', montant: '', payeur: moi(), pour: null }; commit('Dépense supprimée'); },
+  regOpen: d => { const e = evCur(), t = evCalc(e).tr.find(x => x.key === d.k), r = e.reg[d.k];
+    U.reg = { ev: e.id, key: d.k, recu: String(r ? r.recu : r2(t.due / 100)).replace('.', ','), pot: r ? r.pot !== false : true, autre: false };
+    if (r) { const c = cents(r.recu), opts = [t.due, Math.ceil(t.due / 100) * 100, Math.ceil((t.due + 1) / 500) * 500]; U.reg.autre = !opts.includes(c); }
+    renderReg(); },
+  regAmt: d => { U.reg.recu = String(r2(+d.v / 100)).replace('.', ','); U.reg.autre = false; renderReg(); },
+  regAutre: () => { U.reg.autre = true; renderReg(); setTimeout(() => { const i = document.querySelector('#regpanel input'); if (i) { i.focus(); i.select(); } }, 50); },
+  regPot: () => { U.reg.pot = !U.reg.pot; renderReg(); },
+  regClose: () => { U.reg = null; renderReg(); },
+  regSave: () => { const r = U.reg, e = S.evenements.find(x => x.id === r.ev), v = r2(num(r.recu)); if (!(v > 0)) return toast('Indique le montant reçu');
+    const t = evCalc(e).tr.find(x => x.key === r.key); e.reg[r.key] = { recu: v, due: r2(t.due / 100), pot: r.pot }; U.reg = null; commit('Règlement enregistré'); },
+  regUndo: () => { const r = U.reg, e = S.evenements.find(x => x.id === r.ev); delete e.reg[r.key]; U.reg = null; commit('Remis à régler'); },
+  evWa: () => { const t = evMsg(evCur()); window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); },
+  evCopy: () => { const t = evMsg(evCur()); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Message copié'), () => toast('Copie impossible : sélectionne le texte')); },
+  evSurplus: () => { const e = evCur(); U.surplus = newSurplus(); U.surplus.date = e.date <= sessionDate() ? e.date : sessionDate(); U.surplus.occ = ['Raclette', 'Barbecue', 'Repas'].includes(e.type) ? 'Repas d’équipe' : 'Autre'; U.surplus.precision = evName(e); go('surplus'); },
   openSurplus: () => { U.surplus = newSurplus(); go('surplus'); },
   spOcc: d => { U.surplus.occ = d.v; render(); },
   saveSurplus: () => {
@@ -1527,11 +1829,16 @@ document.addEventListener('input', e => {
     if (t.dataset.f === 'sheet.montant') document.querySelectorAll('.quick button').forEach(x => x.classList.toggle('on', num(x.dataset.v) === num(v)));
     if (U.sheet && t.dataset.f.startsWith('sheet.')) { const b = document.getElementById('shSaveBtn'); if (b) b.textContent = sheetLabel(); }
     if (t.dataset.f === 'draft.total') { const b = document.querySelector('.total b'); if (b) b.textContent = eur(num(v)); }
+    if (t.dataset.f === 'reg.recu') { const r = U.reg, e = S.evenements.find(x => x.id === r.ev), tr = evCalc(e).tr.find(x => x.key === r.key); const el = document.getElementById('regdiff'); if (el && tr) el.innerHTML = regDiff(cents(v) - tr.due); }
   }
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.f === 'draft.payeur' || t.dataset.f === 'achatEdit.payeur') render();
+  if (t.dataset.ev) { const e = evCur(); if (e) { if (t.dataset.ev === 'date' && !t.value) return render(); e[t.dataset.ev] = t.value.trim ? t.value.trim() : t.value; commit(); } }
+  if (t.dataset.evoffre) { const e = evCur(); if (e) { e.offre = Math.max(0, r2(num(t.value))); commit(); } }
+  if (t.dataset.evkid) { const [gid, i] = t.dataset.evkid.split('|'), e = evCur(); if (e) { e.gens.find(g => g.id === gid).acc[+i].f = r2(num(t.value)); commit(); } }
+  if (t.dataset.moi) { S.ui = S.ui || {}; S.ui[t.dataset.moi] = t.value; commit(t.dataset.moi === 'moi' ? 'C’est noté' : ''); }
   if (t.dataset.s) { S[t.dataset.s] = t.dataset.s === 'resteN1' ? r2(num(t.value)) : t.value; commit(); }
   if (t.dataset.ap) { const a = S.aperos.find(x => x.id === U.apId); if (a && t.value) { a.dt = t.value + 'T20:00'; S.versements.forEach(v => { if (v.apId === a.id) v.dt = a.dt; }); commit(); } }
   if (t.dataset.unk != null && t.value === '__new__') { // « ➕ Créer ce produit » depuis une ligne de ticket
